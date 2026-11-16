@@ -885,12 +885,18 @@ class JSONDatabase:
                 saved_acc = acc_obj.to_dict(include_sensitive=False)
 
             # Audit log
-            self.log_audit(
-                action='DOCTOR_REGISTERED' if not found else 'DOCTOR_UPDATED',
-                entity_type='Doctor',
-                entity_id=p_id,
-                details={'name': doctor.name, 'doctorId': doctor.doctorId, 'specialization': doctor.specialization}
-            )
+            try:
+                self.log_audit(
+                    user_id='system',
+                    username='admin',
+                    action='DOCTOR_REGISTERED' if not found else 'DOCTOR_UPDATED',
+                    entity='Doctor',
+                    entity_id=p_id,
+                    old_value='',
+                    new_value=json.dumps({'name': doctor.name, 'doctorId': doctor.doctorId, 'specialization': doctor.specialization})
+                )
+            except Exception:
+                pass
 
             self.save()
 
@@ -948,12 +954,18 @@ class JSONDatabase:
                         self._data['tables'][tbl] = [
                             row for row in self._data['tables'][tbl] if row.get('doctor_id') not in target_ids
                         ]
-                self.log_audit(
-                    action='DOCTOR_DELETED',
-                    entity_type='Doctor',
-                    entity_id=doc_id,
-                    details={'deleted_id': doc_id}
-                )
+                try:
+                    self.log_audit(
+                        user_id='system',
+                        username='admin',
+                        action='DOCTOR_DELETED',
+                        entity='Doctor',
+                        entity_id=doc_id,
+                        old_value=doc_id,
+                        new_value=''
+                    )
+                except Exception:
+                    pass
                 self.save()
                 return True
             return False

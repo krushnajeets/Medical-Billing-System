@@ -4,7 +4,7 @@
     "customer_id": 16,
     "invoice_number": 60,
     "supplier_id": 21,
-    "doctor_id": 13
+    "doctor_id": 14
   },
   "tables": {
     "medicine_batches": [
@@ -1906,6 +1906,30 @@
         "newValue": "backups\\medical_shop_master_backup.json",
         "terminalName": "Python Desktop Client",
         "timestamp": "2026-11-16T14:58:59Z"
+      },
+      {
+        "_id": "6e0de3c5-7ecf-4840-9532-0a98dc3ca82a",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTOR_REGISTERED",
+        "entity": "Doctor",
+        "entityId": "DOC-0014",
+        "oldValue": "",
+        "newValue": "{\"name\": \"Suresh R Kulkarni\", \"doctorId\": \"DOC-0014\", \"specialization\": \"Cardiologist\"}",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-16T15:43:07Z"
+      },
+      {
+        "_id": "e20aac70-ef40-4451-86c6-21a86ccdf2f0",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTOR_DELETED",
+        "entity": "Doctor",
+        "entityId": "DOC-0014",
+        "oldValue": "DOC-0014",
+        "newValue": "",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-16T15:43:07Z"
       }
     ],
     "suppliers": [
