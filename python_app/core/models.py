@@ -741,6 +741,10 @@ class Doctor:
     state: str = ''
     pincode: str = ''
     country: str = 'India'
+    generalFee: float = 500.0
+    followUpFee: float = 300.0
+    emergencyFee: float = 1000.0
+    videoFee: float = 400.0
     notes: str = ''
     status: str = 'ACTIVE'
     createdAt: str = ''
@@ -804,6 +808,10 @@ class Doctor:
             state=data.get('state') or '',
             pincode=data.get('pincode') or '',
             country=data.get('country') or 'India',
+            generalFee=float(data.get('generalFee') or data.get('consultation_fee') or data.get('consultationFee') or 500.0),
+            followUpFee=float(data.get('followUpFee') or data.get('follow_up_fee') or 300.0),
+            emergencyFee=float(data.get('emergencyFee') or data.get('emergency_fee') or 1000.0),
+            videoFee=float(data.get('videoFee') or data.get('video_consultation_fee') or 400.0),
             notes=data.get('notes') or '',
             status=data.get('status') or 'ACTIVE',
             createdAt=data.get('createdAt') or '',
@@ -853,6 +861,10 @@ class Doctor:
             'state': self.state,
             'pincode': self.pincode,
             'country': self.country,
+            'generalFee': self.generalFee,
+            'followUpFee': self.followUpFee,
+            'emergencyFee': self.emergencyFee,
+            'videoFee': self.videoFee,
             'notes': self.notes,
             'status': self.status,
             'createdAt': self.createdAt,

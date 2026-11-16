@@ -33,9 +33,13 @@ export function setCurrentUserInStorage(user) {
 async function request(endpoint, options = {}) {
   const url = `${BASE_URL}${endpoint}`;
   const headers = {
-    'Content-Type': 'application/json',
     ...(options.headers || {})
   };
+
+  // Only set application/json if body is not FormData
+  if (!(options.body instanceof FormData) && !headers['Content-Type']) {
+    headers['Content-Type'] = 'application/json';
+  }
 
   const token = getToken();
   if (token) {
@@ -151,6 +155,20 @@ export const api = {
   createDoctor: (data) => request('/api/doctors', { method: 'POST', body: JSON.stringify(data) }),
   updateDoctor: (id, data) => request(`/api/doctors/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
   deleteDoctor: (id) => request(`/api/doctors/${id}`, { method: 'DELETE' }),
+  importSampleDoctors: (file = null) => {
+    if (file) {
+      const formData = new FormData();
+      formData.append('file', file);
+      return request('/api/doctors/import-sample', {
+        method: 'POST',
+        body: formData
+      });
+    }
+    return request('/api/doctors/import-sample', {
+      method: 'POST'
+    });
+  },
+  exportDoctorsJsonUrl: '/api/doctors/export-json',
 
   // Reports
   getDashboardSummary: () => request('/api/reports/dashboard'),

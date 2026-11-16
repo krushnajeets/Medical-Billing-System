@@ -4,12 +4,16 @@ Aarogyam Medical Billing & POS System - Enterprise Doctor Management Route
 Handles normalized doctor registration, professional credentials, fee schedules,
 working timings, document uploads, and doctor-wise revenue reporting.
 """
+import os
 import re
-from fastapi import APIRouter, HTTPException, Query, UploadFile, File
+import json
+from datetime import datetime, timezone
+from fastapi import APIRouter, HTTPException, Query, UploadFile, File, Response
 from pydantic import BaseModel, Field
 from typing import Optional, List, Dict, Any
 from backend.database_adapter import get_db, doctor_to_dict
 from python_app.core.models import Doctor
+from python_app.core.doctor_import_export import import_sample_doctors, export_doctors_to_json
 
 router = APIRouter(prefix="/api/doctors", tags=["Doctors"])
 
@@ -363,3 +367,46 @@ def delete_doctor(id: str):
         "success": True,
         "message": "Doctor and all associated records removed successfully."
     }
+
+@router.post("/import-sample")
+async def import_sample_doctors_endpoint(file: Optional[UploadFile] = None):
+    """
+    Imports 10 sample doctor records.
+    If a JSON file is uploaded in the request, it imports from that file;
+    otherwise, it imports from the project's root sample_doctors.json.
+    """
+    db = get_db()
+    content = None
+    if file and file.filename:
+        try:
+            content = await file.read()
+        except Exception as e:
+            raise HTTPException(status_code=400, detail=f"Failed to read uploaded file: {str(e)}")
+    else:
+        # Default to root sample_doctors.json
+        root_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        default_sample = os.path.join(root_dir, "sample_doctors.json")
+        if not os.path.exists(default_sample):
+            raise HTTPException(status_code=404, detail="Default sample_doctors.json not found on server.")
+        content = default_sample
+
+    summary = import_sample_doctors(content, db=db, enforce_exact_ten=False)
+    return {
+        "success": True,
+        "message": f"Processed {summary['total_records']} doctor records: {summary['imported_count']} imported, {summary['skipped_count']} skipped, {summary['failed_count']} failed.",
+        "summary": summary
+    }
+
+@router.get("/export-json")
+def export_doctors_endpoint():
+    """Exports all existing doctor records into a structured JSON file."""
+    db = get_db()
+    data = export_doctors_to_json(db=db)
+    formatted_json = json.dumps(data, indent=2)
+    return Response(
+        content=formatted_json,
+        media_type="application/json",
+        headers={
+            "Content-Disposition": f"attachment; filename=aarogyam_doctors_export_{datetime.now(timezone.utc).strftime('%Y%m%d_%H%M%S')}.json"
+        }
+    )
