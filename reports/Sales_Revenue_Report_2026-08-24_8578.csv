@@ -1,0 +1,5 @@
+Invoice Number,Date,Customer,Payment Mode,Subtotal,Discount,Tax,Grand Total
+"INV-2026-000010","24-08-2026 08:01:24","Ramesh Verma","CASH",1350,0,144.64,1350
+"INV-2026-000011","24-08-2026 08:02:14","Ramesh Verma","CREDIT",1350,0,144.64,1350
+"INV-2026-000012","24-08-2026 08:13:47","Rushab Hole","CASH",1350,0,144.64,1350
+"INV-2026-000013","24-08-2026 08:19:15","Ramesh Verma","CASH",300,0,32.14,300

@@ -1,0 +1,272 @@
+{
+  "sequences": {
+    "medicines": 2,
+    "customer_id": 3
+  },
+  "tables": {
+    "medicine_batches": [
+      {
+        "medicineId": "MED000001",
+        "quantity": "150",
+        "batchNumber": "BAT-2026-A",
+        "mrp": "3500",
+        "expiryDate": "2027-12-31T00:00:00Z",
+        "sellingPrice": "3200",
+        "_id": "d9f5df4a-43ce-4fe4-8b75-e2a51db5bfd9"
+      }
+    ],
+    "medicines": [
+      {
+        "medicineId": "MED000001",
+        "name": "Dolo 650 Tablet",
+        "genericName": "Paracetamol 650mg",
+        "barcode": "8901234567890",
+        "gstRate": "12.00",
+        "_id": "9784b8fe-0213-47cc-8b8c-d80128867fc7"
+      },
+      {
+        "medicineId": "MED000002",
+        "name": "Augmentin 625 Duo",
+        "genericName": "Amoxicillin + Clavulanic Acid",
+        "barcode": "8901234567891",
+        "_id": "ce90f28b-a12d-4d54-b0ad-1cafd7467b85",
+        "gstRate": "12.00"
+      }
+    ],
+    "sync_queue": [
+      {
+        "_id": "MUT_4c6f19c7-38a4-4c88-a21c-0d8c1dc46734",
+        "mutationId": "MUT_4c6f19c7-38a4-4c88-a21c-0d8c1dc46734",
+        "status": "PENDING",
+        "payload_paymentMode": "CASH",
+        "action": "CREATE",
+        "entity": "SALES",
+        "createdAt": "2026-10-01T15:21:56Z",
+        "deviceId": "DESKTOP_MAIN",
+        "retryCount": "0",
+        "payload_invoiceNumber": "INV-2026-OFFLINE01",
+        "payload_customerName": "Offline Customer",
+        "payload_grandTotal": "240.00"
+      },
+      {
+        "_id": "MUT_320d3473-8e75-42f2-a913-6f54d6de1119",
+        "status": "PENDING",
+        "mutationId": "MUT_320d3473-8e75-42f2-a913-6f54d6de1119",
+        "action": "CREATE",
+        "payload_quantityDelta": "-1",
+        "entity": "INVENTORY_TRANSACTIONS",
+        "createdAt": "2026-10-01T15:21:56Z",
+        "deviceId": "DESKTOP_MAIN",
+        "retryCount": "0",
+        "payload_transactionId": "TX-OFFLINE-001",
+        "payload_type": "SALE",
+        "payload_medicineId": "MED000001",
+        "payload_batchNumber": "BAT-DOL-01"
+      }
+    ],
+    "customers": [
+      {
+        "customerId": "CUST000001",
+        "name": "Ramesh Verma",
+        "email": "",
+        "mobile": "9876543210",
+        "address": "",
+        "gstin": "",
+        "dateOfBirth": "",
+        "doctorName": "Dr. Sharma",
+        "notes": "",
+        "creditLimit": "500000",
+        "outstandingBalance": "0",
+        "updatedAt": "2026-10-01T15:21:56Z",
+        "totalPurchases": "0",
+        "createdAt": "2026-10-01T15:21:56Z",
+        "_id": "582bad6c-7af1-42d0-bc40-f55d4779da97"
+      },
+      {
+        "customerId": "CUST000002",
+        "name": "Suresh Verma",
+        "email": "",
+        "mobile": "9876543210",
+        "address": "",
+        "gstin": "",
+        "dateOfBirth": "",
+        "doctorName": "Dr. Sharma",
+        "notes": "",
+        "creditLimit": "500000",
+        "updatedAt": "2026-10-01T15:21:56Z",
+        "outstandingBalance": "0",
+        "totalPurchases": "0",
+        "createdAt": "2026-10-01T15:21:56Z",
+        "_id": "ab6d57b1-80c9-407e-b1ab-19dfe0570ee1"
+      },
+      {
+        "customerId": "CUST000003",
+        "name": "Ramesh Verma",
+        "email": "",
+        "mobile": "9876543210",
+        "address": "",
+        "gstin": "",
+        "dateOfBirth": "",
+        "doctorName": "Dr. Kulkarni",
+        "notes": "",
+        "creditLimit": "500000",
+        "outstandingBalance": "0",
+        "updatedAt": "2026-10-01T15:21:56Z",
+        "totalPurchases": "0",
+        "createdAt": "2026-10-01T15:21:56Z",
+        "_id": "fefacea6-1e09-4a14-8cdb-81e21d88e637"
+      }
+    ],
+    "audit_logs": [
+      {
+        "oldValue": "",
+        "entityId": "medical_shop_master_backup.json",
+        "action": "DATABASE_MASTER_BACKUP_UPDATED",
+        "userId": "admin",
+        "username": "Admin",
+        "terminalName": "Local Desktop",
+        "entity": "SYSTEM",
+        "newValue": "data/test_backups/medical_shop_master_backup.json",
+        "timestamp": "2026-10-01T15:21:56Z",
+        "_id": "ab9e1b59-1c4c-4602-869d-258458b75104"
+      },
+      {
+        "oldValue": "",
+        "entityId": "data/test_backups/medical_shop_master_backup.json",
+        "userId": "admin",
+        "action": "DATABASE_BACKUP_RESTORED",
+        "username": "Admin",
+        "terminalName": "Local Desktop",
+        "entity": "SYSTEM",
+        "newValue": "Database successfully restored from medical_shop_master_backup.json\n\u2022 Medicines: 2\n\u2022 Stock Batches: 1\n\u2022 Customers: 0\n\u2022 Suppliers: 0\n\u2022 Sales Invoices: 0",
+        "timestamp": "2026-10-01T15:21:56Z",
+        "_id": "c0222a38-95e8-4442-9220-c50985c2fc3f"
+      },
+      {
+        "oldValue": "",
+        "entityId": "data/test_backups/medical_shop_master_backup.json",
+        "action": "DATABASE_BACKUP_RESTORED",
+        "userId": "admin",
+        "username": "Admin",
+        "terminalName": "Local Desktop",
+        "entity": "SYSTEM",
+        "newValue": "Database successfully restored from medical_shop_master_backup.json\n\u2022 Medicines: 2\n\u2022 Stock Batches: 1\n\u2022 Customers: 0\n\u2022 Suppliers: 0\n\u2022 Sales Invoices: 0",
+        "timestamp": "2026-10-01T15:21:56Z",
+        "_id": "8c6cf2c8-a43d-40c0-b6b3-2ebd22d0cb08"
+      },
+      {
+        "oldValue": "",
+        "entityId": "",
+        "userId": "admin",
+        "action": "CREATE_CUSTOMER",
+        "username": "Admin",
+        "terminalName": "Local Desktop",
+        "entity": "CUSTOMER",
+        "newValue": "Ramesh Verma",
+        "timestamp": "2026-10-01T15:21:56Z",
+        "_id": "e7315e11-a768-4a48-aa6c-1cae62f03129"
+      },
+      {
+        "oldValue": "",
+        "entityId": "",
+        "action": "CREATE_CUSTOMER",
+        "userId": "admin",
+        "username": "Admin",
+        "terminalName": "Local Desktop",
+        "entity": "CUSTOMER",
+        "newValue": "Suresh Verma",
+        "timestamp": "2026-10-01T15:21:56Z",
+        "_id": "46fa10c3-5335-42b8-bb21-f84f64e12fb6"
+      },
+      {
+        "oldValue": "",
+        "entityId": "",
+        "action": "CREATE_CUSTOMER",
+        "userId": "admin",
+        "username": "Admin",
+        "terminalName": "Local Desktop",
+        "entity": "CUSTOMER",
+        "newValue": "Ramesh Verma",
+        "timestamp": "2026-10-01T15:21:56Z",
+        "_id": "8f97439e-22ae-4b82-b975-94eadcab680a"
+      },
+      {
+        "_id": "458c53b3-b3fe-4772-8c08-caf2a42f1265",
+        "userId": "system",
+        "username": "SYSTEM_DAEMON",
+        "action": "DATABASE_AUTO_BACKUP_12AM",
+        "entity": "SYSTEM",
+        "entityId": "medical_shop_master_backup.json",
+        "oldValue": "",
+        "newValue": "backups\\medical_shop_master_backup.json",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-10-01T15:40:41Z"
+      },
+      {
+        "_id": "9c48e9b1-f65d-45d3-b9e5-249a7fe27201",
+        "userId": "39a1cdeb-dfd3-4c58-9b3b-ae7ae27e0f85",
+        "username": "admin",
+        "action": "USER_LOGIN",
+        "entity": "USER",
+        "entityId": "admin",
+        "oldValue": "",
+        "newValue": "SUCCESS",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-10-01T15:40:44Z"
+      }
+    ],
+    "sales": [],
+    "suppliers": [],
+    "purchases": [],
+    "returns": [],
+    "users": [
+      {
+        "_id": "39a1cdeb-dfd3-4c58-9b3b-ae7ae27e0f85",
+        "username": "admin",
+        "fullName": "System Administrator",
+        "role": "ADMIN",
+        "phone": "+91 98765 00000",
+        "email": "admin@aarogyampharma.com",
+        "passwordHash": "487c8d33fd0168f2bae4ee27552f17037cc81289d040ea8494db2ca208fc3a9c",
+        "passwordSalt": "9SF15AQFrA%*9*Gc",
+        "isActive": "true",
+        "failedLoginAttempts": "0",
+        "createdAt": "2026-10-01T15:24:47Z",
+        "updatedAt": "2026-10-01T15:40:44Z"
+      }
+    ],
+    "settings": [
+      {
+        "_id": "system_settings",
+        "shopName": "Ankur Store",
+        "shopAddress": "101 Health Avenue, Pune, MH 411038",
+        "shopPhone": "+91 98765 43210",
+        "shopEmail": "contact@aarogyampharma.com",
+        "shopGstin": "27ABCDE1234F1Z5",
+        "shopDrugLicense": "MH-PUN-123456 / MH-PUN-789012",
+        "invoicePrefix": "INV-2026-",
+        "isTaxInclusive": "true",
+        "defaultGstRate": "12.00",
+        "enableRoundOff": "true",
+        "defaultPaymentMode": "CASH",
+        "allowNegativeStock": "false",
+        "fefoBatchSelection": "true",
+        "lowStockAlertThreshold": "15",
+        "expiryWarningDaysTier1": "7",
+        "expiryWarningDaysTier2": "30",
+        "expiryWarningDaysTier3": "60",
+        "expiryWarningDaysTier4": "90",
+        "printerName": "Thermal Printer 80mm",
+        "paperSize": "80mm",
+        "receiptCopies": "1",
+        "autoPrintOnSave": "true",
+        "receiptFooter": "Wishing you speedy recovery! Medicines sold cannot be returned without bill.",
+        "theme": "EMERALD_CLEAN",
+        "backupDirectory": "./backups",
+        "autoBackupEnabled": "true",
+        "lastSyncTimestamp": "2026-10-01T15:24:47Z"
+      }
+    ],
+    "inventory_transactions": []
+  }
+}

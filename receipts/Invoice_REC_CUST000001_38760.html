@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Customer Payment Receipt - CUST000001</title>
+  <style>
+    @page { size: A4 portrait; margin: 10mm; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; color: #1e293b; background: #f8fafc; margin: 0; padding: 16px; }
+    .receipt-wrapper { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; max-width: 800px; margin: 0 auto; padding: 24px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+    .header-table { width: 100%; border-bottom: 2px solid #047857; padding-bottom: 12px; margin-bottom: 16px; }
+    .shop-title { font-size: 20px; font-weight: 800; color: #047857; letter-spacing: 0.5px; }
+    .badge-receipt { display: inline-block; background: #047857; color: #ffffff; font-weight: 700; font-size: 13px; padding: 5px 12px; border-radius: 4px; }
+    .meta-grid { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+    .meta-card { flex: 1; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 12px 14px; }
+    .meta-card-title { font-weight: 700; font-size: 12px; color: #047857; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; margin-bottom: 6px; }
+    .meta-row { display: flex; justify-content: space-between; margin-bottom: 4px; font-size: 11.5px; }
+    .meta-label { color: #64748b; font-weight: 600; }
+    .meta-val { font-weight: 700; color: #0f172a; }
+    .ledger-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 14px; margin-bottom: 16px; }
+    .paid-badge { display: flex; justify-content: space-between; align-items: center; background: #047857; color: #ffffff; padding: 12px 16px; border-radius: 6px; margin: 12px 0; font-size: 16px; font-weight: 800; }
+    .clear-badge { display: inline-block; background: #dcfce7; color: #166534; font-weight: 700; font-size: 11px; padding: 2px 8px; border-radius: 4px; border: 1px solid #86efac; }
+    .sign-row { display: flex; justify-content: space-between; margin-top: 32px; padding-top: 16px; border-top: 1px solid #cbd5e1; font-size: 11px; color: #475569; }
+    .btn-bar { text-align: center; margin-bottom: 14px; }
+    .print-btn { background: #047857; color: #ffffff; border: none; padding: 8px 20px; font-size: 13px; font-weight: 700; border-radius: 6px; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    @media print { .no-print { display: none !important; } body { background: #ffffff; padding: 0; } .receipt-wrapper { border: none; box-shadow: none; padding: 0; max-width: 100%; } }
+  </style>
+</head>
+<body>
+  <div class="btn-bar no-print">
+    <button class="print-btn" onclick="window.print()">🖨 Print Customer Receipt / Save PDF</button>
+  </div>
+  <div class="receipt-wrapper">
+    <table class="header-table">
+      <tr>
+        <td style="width: 65%; vertical-align: top;">
+          <div class="shop-title">Aarogyam Pharmacy & Medical Store</div>
+          <div style="font-size: 11px; color: #475569; margin-top: 4px;">101 Health Avenue, Deccan Gymkhana, Pune, MH 411004<br><strong>Phone:</strong> +91 98765 43210 | <strong>GSTIN:</strong> 27ABCDE1234F1Z5 | <strong>DL:</strong> MH-PUN-123456 / MH-PUN-789012</div>
+        </td>
+        <td style="width: 35%; text-align: right; vertical-align: top;">
+          <div class="badge-receipt">PAYMENT RECEIPT & SETTLEMENT</div>
+          <div style="margin-top: 6px; font-size: 11px; color: #64748b;">Customer Ledger Voucher</div>
+        </td>
+      </tr>
+    </table>
+    <div class="meta-grid">
+      <div class="meta-card">
+        <div class="meta-card-title">🧾 Voucher Details</div>
+        <div class="meta-row"><span class="meta-label">Receipt Voucher No:</span><span class="meta-val">REC-261041</span></div>
+        <div class="meta-row"><span class="meta-label">Payment Date & Time:</span><span class="meta-val">24-08-2026 08:02:40</span></div>
+        <div class="meta-row"><span class="meta-label">Payment Mode:</span><span class="meta-val">Cash Payment</span></div>
+        <div class="meta-row"><span class="meta-label">Reference / Note:</span><span class="meta-val">Full / Partial balance clearance payment</span></div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-card-title">👤 Customer Account Profile</div>
+        <div class="meta-row"><span class="meta-label">Customer ID:</span><span class="meta-val">CUST000001</span></div>
+        <div class="meta-row"><span class="meta-label">Customer Name:</span><span class="meta-val">Ramesh Verma</span></div>
+        <div class="meta-row"><span class="meta-label">Mobile Number:</span><span class="meta-val">9890012345</span></div>
+        <div class="meta-row"><span class="meta-label">Prescriber Doctor:</span><span class="meta-val">Dr. Rajesh Sharma</span></div>
+      </div>
+    </div>
+    <div class="ledger-box">
+      <div class="meta-row" style="padding: 4px 0; border-bottom: 1px solid #e2e8f0;"><span class="meta-label" style="font-size: 12px;">Previous Outstanding Due:</span><span class="meta-val" style="font-size: 13px; color: #b45309;">₹ 850.00</span></div>
+      <div class="paid-badge">
+        <span>AMOUNT RECEIVED & SETTLED:</span>
+        <span>₹ 850.00</span>
+      </div>
+      <div class="meta-row" style="padding: 4px 0; border-bottom: 1px solid #e2e8f0;"><span class="meta-label" style="font-size: 12px;">Remaining Outstanding Due:</span><span class="meta-val" style="font-size: 13px; color: #166534;">₹ 0.00  <span class="clear-badge">✓ FULLY CLEARED (NIL)</span></span></div>
+      <div class="meta-row" style="padding: 4px 0;"><span class="meta-label">Available Credit Balance:</span><span class="meta-val" style="color: #047857;">₹ 15000.00 (Limit: ₹ 15000.00)</span></div>
+    </div>
+    <div style="background: #f8fafc; border: 1px dashed #cbd5e1; padding: 10px 14px; border-radius: 4px; font-size: 11px; margin-bottom: 16px;">
+      <strong>Amount Received in Words:</strong><br>
+      <em style="font-size: 12px; color: #047857;">INR Eight Hundred Fifty Only</em>
+    </div>
+    <div style="font-size: 11px; color: #64748b; font-style: italic;">
+      * Received with thanks towards settlement of medical supplies and prescription medicines account balance.
+    </div>
+    <div class="sign-row">
+      <div>Customer Signature / Acknowledgement</div>
+      <div style="text-align: right;"><strong>For Aarogyam Pharmacy & Medical Store</strong><br><br>Authorized Cashier Signatory</div>
+    </div>
+  </div>
+  <script>
+    window.onload = function() { window.print(); };
+  </script>
+</body>
+</html>

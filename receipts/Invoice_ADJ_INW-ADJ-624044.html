@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SUPPLIER STOCK INWARD VOUCHER - INW-ADJ-624044</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      font-size: 12px;
+      line-height: 1.4;
+      padding: 20px;
+    }
+    .voucher-wrapper {
+      max-width: 800px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 24px 28px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+    }
+    .header-table { width: 100%; border-bottom: 3px solid #047857; padding-bottom: 12px; margin-bottom: 14px; }
+    .shop-title { font-size: 20px; font-weight: 800; color: #047857; letter-spacing: 0.5px; text-transform: uppercase; }
+    .badge-voucher {
+      display: inline-block;
+      background: #ecfdf5;
+      color: #047857;
+      border: 1.5px solid #047857;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-weight: 800;
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+    .meta-grid { display: flex; gap: 14px; margin-bottom: 14px; }
+    .meta-card {
+      flex: 1;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-size: 11.5px;
+    }
+    .meta-card-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: #047857;
+      text-transform: uppercase;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 4px;
+      margin-bottom: 6px;
+    }
+    .meta-row { display: flex; justify-content: space-between; margin-bottom: 3px; }
+    .meta-label { color: #64748b; font-weight: 500; }
+    .meta-val { color: #0f172a; font-weight: 700; }
+    table.items-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 14px;
+    }
+    table.items-table th {
+      background: #047857;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 11px;
+      text-transform: uppercase;
+      padding: 8px 8px;
+      text-align: left;
+    }
+    table.items-table td {
+      padding: 8px 8px;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 11.5px;
+    }
+    table.items-table tr:nth-child(even) td { background: #f8fafc; }
+    .val-badge {
+      background: #ecfdf5;
+      border: 1px solid #047857;
+      border-radius: 6px;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .btn-bar { text-align: center; margin-bottom: 16px; }
+    .print-btn {
+      background: #047857;
+      color: #ffffff;
+      border: none;
+      padding: 10px 22px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 6px;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    .sign-row {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px dashed #cbd5e1;
+      font-size: 11px;
+      color: #475569;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff; padding: 0; }
+      .voucher-wrapper { border: none; box-shadow: none; padding: 0; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="btn-bar no-print">
+    <button class="print-btn" onclick="window.print()">🖨 Print Inward Bill / Save PDF</button>
+  </div>
+  <div class="voucher-wrapper">
+    <table class="header-table">
+      <tr>
+        <td style="width: 65%; vertical-align: top;">
+          <div class="shop-title">Aarogyam Pharmacy & Medical Store</div>
+          <div style="font-size: 11px; color: #475569; margin-top: 4px;">101 Health Avenue, Pune, MH 411038<br><strong>Phone:</strong> +91 98765 43210 | <strong>GSTIN:</strong> 27ABCDE1234F1Z5 | <strong>DL:</strong> MH-PUN-123456 / MH-PUN-789012</div>
+        </td>
+        <td style="width: 35%; text-align: right; vertical-align: top;">
+          <div class="badge-voucher">SUPPLIER STOCK INWARD VOUCHER</div>
+          <div style="margin-top: 6px; font-size: 11px; color: #64748b;">Stock Received / Inward Reconciliation</div>
+        </td>
+      </tr>
+    </table>
+    <div class="meta-grid">
+      <div class="meta-card">
+        <div class="meta-card-title">📋 Inward Voucher Details</div>
+        <div class="meta-row"><span class="meta-label">Voucher Number:</span><span class="meta-val">INW-ADJ-624044</span></div>
+        <div class="meta-row"><span class="meta-label">Transaction Date:</span><span class="meta-val">25-08-2026 07:44:04</span></div>
+        <div class="meta-row"><span class="meta-label">Authorized By:</span><span class="meta-val">Admin</span></div>
+        <div class="meta-row"><span class="meta-label">Action Category:</span><span class="meta-val">Stock Taken from Supplier (Inward Addition)</span></div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-card-title">🏢 Supplier & Source Details</div>
+        <div class="meta-row"><span class="meta-label">Supplier Name:</span><span class="meta-val">Direct Inward / Supplier</span></div>
+        <div class="meta-row"><span class="meta-label">Supplier Ref / Bill #:</span><span class="meta-val">INW-REF-4025</span></div>
+        <div class="meta-row"><span class="meta-label">Audit Remarks:</span><span class="meta-val">Stock taken from supplier and verified</span></div>
+      </div>
+    </div>
+    <table class="items-table">
+      <thead>
+        <tr>
+          <th style="width: 30px;">#</th>
+          <th>Medicine Item & Salt</th>
+          <th style="width: 90px;">Batch No</th>
+          <th style="width: 80px;">Expiry</th>
+          <th style="width: 70px; text-align: center;">Prev Stock</th>
+          <th style="width: 80px; text-align: center;">Inward (+Qty)</th>
+          <th style="width: 70px; text-align: center;">New Stock</th>
+          <th style="width: 80px; text-align: right;">Cost Rate (₹)</th>
+          <th style="width: 90px; text-align: right;">Total Val (₹)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><strong>Montair LC Tablet</strong><br><span style="color:#64748b;font-size:10.5px;">Montelukast 10mg + Levocetirizine</span></td>
+          <td>BAT-MLC-01</td>
+          <td>2027-09-30</td>
+          <td style="text-align: center; color: #64748b;">75</td>
+          <td style="text-align: center; font-weight: 800; color: #047857;">+10</td>
+          <td style="text-align: center; font-weight: 700;">85</td>
+          <td style="text-align: right;">₹ 140.00</td>
+          <td style="text-align: right; font-weight: 700;">₹ 1400.00</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="val-badge">
+      <div>
+        <div style="font-size: 11px; font-weight: 700; color: #047857; text-transform: uppercase;">Total Inward Stock Valuation</div>
+        <div style="font-size: 11px; color: #64748b; margin-top: 2px;">GST Slab: 12% Included | MRP: ₹ 210.00</div>
+      </div>
+      <div style="font-size: 20px; font-weight: 800; color: #047857;">
+        ₹ 1400.00
+      </div>
+    </div>
+    <div style="font-size: 11px; color: #334155; margin-bottom: 12px;">
+      <strong>Total Inward Value in Words:</strong><br>
+      <em style="font-size: 12px; color: #047857;">INR One Thousand Four Hundred Only</em>
+    </div>
+    <div style="font-size: 11px; color: #64748b; font-style: italic;">
+      * Inventory stock has been automatically reconciled and updated into physical ledger.
+    </div>
+    <div class="sign-row">
+      <div>Supplier / Carrier Acknowledgment Signature</div>
+      <div style="text-align: right;"><strong>For Aarogyam Pharmacy & Medical Store</strong><br><br>Authorized Stock Auditor / Pharmacist</div>
+    </div>
+  </div>
+  <script>
+    window.onload = function() { window.print(); };
+  </script>
+</body>
+</html>

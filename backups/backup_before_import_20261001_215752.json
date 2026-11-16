@@ -1,0 +1,32 @@
+{
+  "sequences": {
+    "medicines": 2,
+    "customer_id": 3
+  },
+  "tables": {
+    "medicine_batches": [
+      {"medicineId": "MED000001", "quantity": "150", "batchNumber": "BAT-2026-A", "mrp": "3500", "expiryDate": "2027-12-31T00:00:00Z", "sellingPrice": "3200", "_id": "3cbf9e79-6a46-4368-95da-5b9c712b60d4"}
+    ],
+    "medicines": [
+      {"medicineId": "MED000001", "name": "Dolo 650 Tablet", "genericName": "Paracetamol 650mg", "barcode": "8901234567890", "gstRate": "12.00", "_id": "5d03c37d-3f9e-4bef-a926-5bf873425807"},
+      {"medicineId": "MED000002", "name": "Augmentin 625 Duo", "genericName": "Amoxicillin + Clavulanic Acid", "barcode": "8901234567891", "_id": "6fcbeccb-a8cb-4b6c-818b-ec7b42b24046", "gstRate": "12.00"}
+    ],
+    "sync_queue": [
+      {"_id": "MUT_1b3840f6-64a4-4cbe-8e6f-776448875db5", "mutationId": "MUT_1b3840f6-64a4-4cbe-8e6f-776448875db5", "status": "PENDING", "payload_paymentMode": "CASH", "action": "CREATE", "entity": "SALES", "createdAt": "2026-10-01T16:27:41Z", "deviceId": "DESKTOP_MAIN", "retryCount": "0", "payload_invoiceNumber": "INV-2026-OFFLINE01", "payload_customerName": "Offline Customer", "payload_grandTotal": "240.00"},
+      {"_id": "MUT_ca25304d-5d20-4df3-8735-70c49d8c5d5c", "status": "PENDING", "mutationId": "MUT_ca25304d-5d20-4df3-8735-70c49d8c5d5c", "action": "CREATE", "payload_quantityDelta": "-1", "entity": "INVENTORY_TRANSACTIONS", "createdAt": "2026-10-01T16:27:41Z", "deviceId": "DESKTOP_MAIN", "retryCount": "0", "payload_transactionId": "TX-OFFLINE-001", "payload_type": "SALE", "payload_medicineId": "MED000001", "payload_batchNumber": "BAT-DOL-01"}
+    ],
+    "customers": [
+      {"customerId": "CUST000001", "name": "Ramesh Verma", "email": "", "mobile": "9876543210", "address": "", "gstin": "", "dateOfBirth": "", "doctorName": "Dr. Sharma", "notes": "", "creditLimit": "500000", "outstandingBalance": "0", "updatedAt": "2026-10-01T16:27:41Z", "totalPurchases": "0", "createdAt": "2026-10-01T16:27:41Z", "_id": "2facfb86-8600-48e4-97db-5926d2943d98"},
+      {"customerId": "CUST000002", "name": "Suresh Verma", "email": "", "mobile": "9876543210", "address": "", "gstin": "", "dateOfBirth": "", "doctorName": "Dr. Sharma", "notes": "", "creditLimit": "500000", "updatedAt": "2026-10-01T16:27:41Z", "outstandingBalance": "0", "totalPurchases": "0", "createdAt": "2026-10-01T16:27:41Z", "_id": "9559db0a-028e-419c-8c99-581d70f2a99e"},
+      {"customerId": "CUST000003", "name": "Ramesh Verma", "email": "", "mobile": "9876543210", "address": "", "gstin": "", "dateOfBirth": "", "doctorName": "Dr. Kulkarni", "notes": "", "creditLimit": "500000", "outstandingBalance": "0", "updatedAt": "2026-10-01T16:27:41Z", "totalPurchases": "0", "createdAt": "2026-10-01T16:27:41Z", "_id": "de47d83f-c439-461b-82d3-7e4a118409f8"}
+    ],
+    "audit_logs": [
+      {"oldValue": "", "entityId": "medical_shop_master_backup.json", "action": "DATABASE_MASTER_BACKUP_UPDATED", "userId": "admin", "username": "Admin", "terminalName": "Local Desktop", "entity": "SYSTEM", "newValue": "data/test_backups/medical_shop_master_backup.json", "timestamp": "2026-10-01T16:27:41Z", "_id": "767726b2-8e3b-405f-95dc-da42fd32eeff"},
+      {"oldValue": "", "entityId": "data/test_backups/medical_shop_master_backup.json", "userId": "admin", "action": "DATABASE_BACKUP_RESTORED", "username": "Admin", "terminalName": "Local Desktop", "entity": "SYSTEM", "newValue": "Database successfully restored from medical_shop_master_backup.json\n• Medicines: 2\n• Stock Batches: 1\n• Customers: 0\n• Suppliers: 0\n• Sales Invoices: 0", "timestamp": "2026-10-01T16:27:41Z", "_id": "0ee70a8e-8fbf-45cf-8d8b-6b8cbece784e"},
+      {"oldValue": "", "entityId": "data/test_backups/medical_shop_master_backup.json", "action": "DATABASE_BACKUP_RESTORED", "userId": "admin", "username": "Admin", "terminalName": "Local Desktop", "entity": "SYSTEM", "newValue": "Database successfully restored from medical_shop_master_backup.json\n• Medicines: 2\n• Stock Batches: 1\n• Customers: 0\n• Suppliers: 0\n• Sales Invoices: 0", "timestamp": "2026-10-01T16:27:41Z", "_id": "51d9abdb-24d5-4c06-bdc2-fc78e2b1e043"},
+      {"oldValue": "", "entityId": "", "userId": "admin", "action": "CREATE_CUSTOMER", "username": "Admin", "terminalName": "Local Desktop", "entity": "CUSTOMER", "newValue": "Ramesh Verma", "timestamp": "2026-10-01T16:27:41Z", "_id": "9a2609e6-b743-4365-9650-e06690274c08"},
+      {"oldValue": "", "entityId": "", "action": "CREATE_CUSTOMER", "userId": "admin", "username": "Admin", "terminalName": "Local Desktop", "entity": "CUSTOMER", "newValue": "Suresh Verma", "timestamp": "2026-10-01T16:27:41Z", "_id": "110d7e74-3908-4c19-969d-3623bd2ff527"},
+      {"oldValue": "", "entityId": "", "action": "CREATE_CUSTOMER", "userId": "admin", "username": "Admin", "terminalName": "Local Desktop", "entity": "CUSTOMER", "newValue": "Ramesh Verma", "timestamp": "2026-10-01T16:27:41Z", "_id": "7bd9a607-16ae-4bbe-bdbc-dd01a38c6dd3"}
+    ]
+  }
+}

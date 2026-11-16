@@ -1,0 +1,6 @@
+lastBackupIso=2026-10-26T15:54:09Z
+lastBackupDate=2026-10-26
+mode=MANUAL
+sizeBytes=532
+user=Admin
+userId=admin

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sales & Revenue Summary Report</title>
+  <style>
+    @page { size: A4 landscape; margin: 10mm; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; color: #1e293b; background: #f8fafc; margin: 0; padding: 16px; }
+    .report-wrapper { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; max-width: 1100px; margin: 0 auto; padding: 24px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+    .header-table { width: 100%; border-bottom: 2px solid #0f766e; padding-bottom: 12px; margin-bottom: 16px; }
+    .shop-title { font-size: 18px; font-weight: 800; color: #0f766e; letter-spacing: 0.5px; }
+    .badge-report { display: inline-block; background: #0f766e; color: #ffffff; font-weight: 700; font-size: 13px; padding: 5px 12px; border-radius: 4px; }
+    .kpi-row { display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+    .kpi-card { flex: 1; min-width: 160px; background: #f0fdfa; border: 1px solid #ccfbf1; border-radius: 6px; padding: 8px 12px; }
+    .kpi-title { font-size: 10px; font-weight: 700; color: #0f766e; text-transform: uppercase; margin-bottom: 2px; }
+    .kpi-val { font-size: 14px; font-weight: 800; color: #115e59; }
+    table.report-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+    table.report-table th { background: #0f766e; color: #ffffff; padding: 6px 8px; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.4px; border: 1px solid #0f766e; text-align: left; }
+    table.report-table td { padding: 5px 8px; border: 1px solid #e2e8f0; font-size: 11px; }
+    table.report-table tr:nth-child(even) { background: #f8fafc; }
+    .btn-bar { text-align: center; margin-bottom: 14px; }
+    .print-btn { background: #0f766e; color: #ffffff; border: none; padding: 8px 20px; font-size: 13px; font-weight: 700; border-radius: 6px; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    @media print { .no-print { display: none !important; } body { background: #ffffff; padding: 0; } .report-wrapper { border: none; box-shadow: none; padding: 0; max-width: 100%; } }
+  </style>
+</head>
+<body>
+  <div class="btn-bar no-print">
+    <button class="print-btn" onclick="window.print()">🖨 Print Report / Save PDF</button>
+  </div>
+  <div class="report-wrapper">
+    <table class="header-table">
+      <tr>
+        <td style="width: 65%; vertical-align: top;">
+          <div class="shop-title">Aarogyam Pharmacy & Medical Store</div>
+          <div style="font-size: 11px; color: #475569; margin-top: 4px;">101 Health Avenue, Deccan Gymkhana, Pune, MH 411004<br><strong>Phone:</strong> +91 98765 43210 | <strong>GSTIN:</strong> 27ABCDE1234F1Z5 | <strong>DL:</strong> MH-PUN-123456 / MH-PUN-789012</div>
+        </td>
+        <td style="width: 35%; text-align: right; vertical-align: top;">
+          <div class="badge-report">Sales & Revenue Summary Report</div>
+          <div style="margin-top: 6px; font-size: 11px; color: #64748b;">Period: Today (24-08-2026)</div>
+        </td>
+      </tr>
+    </table>
+    <div class="kpi-row">
+      <div class="kpi-card">
+        <div class="kpi-title">Total Net Revenue</div>
+        <div class="kpi-val">Rs. 4,350.00</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title">Total Invoices</div>
+        <div class="kpi-val">4</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title">Cash Sales</div>
+        <div class="kpi-val">Rs. 3,000.00</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title">UPI / Digital Sales</div>
+        <div class="kpi-val">Rs. 0.00</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title">Card Sales</div>
+        <div class="kpi-val">Rs. 0.00</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title">Credit (Udhar) Sales</div>
+        <div class="kpi-val">Rs. 1,350.00</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title">Discounts Given</div>
+        <div class="kpi-val">Rs. 0.00</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title">GST Collected</div>
+        <div class="kpi-val">Rs. 466.06</div>
+      </div>
+    </div>
+    <table class="report-table">
+      <thead>
+        <tr>
+          <th>Invoice No</th>
+          <th>Date & Time</th>
+          <th>Customer Name</th>
+          <th>Payment Mode</th>
+          <th>Subtotal (₹)</th>
+          <th>Discount (₹)</th>
+          <th>GST Tax (₹)</th>
+          <th>Grand Total (₹)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>INV-2026-000010</td>
+          <td>24-08-2026 08:01:24</td>
+          <td>Ramesh Verma</td>
+          <td>CASH</td>
+          <td>1350.00</td>
+          <td>0.00</td>
+          <td>144.64</td>
+          <td>1350.00</td>
+        </tr>
+        <tr>
+          <td>INV-2026-000011</td>
+          <td>24-08-2026 08:02:14</td>
+          <td>Ramesh Verma</td>
+          <td>CREDIT</td>
+          <td>1350.00</td>
+          <td>0.00</td>
+          <td>144.64</td>
+          <td>1350.00</td>
+        </tr>
+        <tr>
+          <td>INV-2026-000012</td>
+          <td>24-08-2026 08:13:47</td>
+          <td>Rushab Hole</td>
+          <td>CASH</td>
+          <td>1350.00</td>
+          <td>0.00</td>
+          <td>144.64</td>
+          <td>1350.00</td>
+        </tr>
+        <tr>
+          <td>INV-2026-000013</td>
+          <td>24-08-2026 08:19:15</td>
+          <td>Ramesh Verma</td>
+          <td>CASH</td>
+          <td>300.00</td>
+          <td>0.00</td>
+          <td>32.14</td>
+          <td>300.00</td>
+        </tr>
+      </tbody>
+    </table>
+    <div style="display: flex; justify-content: space-between; margin-top: 20px; padding-top: 12px; border-top: 1px solid #cbd5e1; font-size: 10px; color: #64748b;">
+      <div>Generated on: 24-08-2026 21:53:13 | System Audited Report</div>
+      <div>For Aarogyam Pharmacy & Medical Store • Authorized Signatory</div>
+    </div>
+  </div>
+  <script>
+    window.onload = function() { window.print(); };
+  </script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset='utf-8'>
+<title>Daily Master Backup & System Audit Report - Ankur Store</title>
+<style>
+  @page { size: A4 portrait; margin: 15mm; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; color: #1e293b; background: #fff; margin: 0; padding: 20px; line-height: 1.5; }
+  .header { display: flex; justify-content: space-between; border-bottom: 2px solid #0f766e; padding-bottom: 14px; margin-bottom: 20px; }
+  .shop-title { font-size: 22px; font-weight: bold; color: #0f766e; }
+  .shop-sub { font-size: 12px; color: #64748b; margin-top: 4px; }
+  .report-badge { background: #f0fdf4; border: 1px solid #86efac; color: #166534; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: bold; text-align: right; }
+  .grid-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+  .card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; text-align: center; }
+  .card-val { font-size: 20px; font-weight: bold; color: #0f766e; }
+  .card-lbl { font-size: 11px; color: #64748b; text-transform: uppercase; margin-top: 4px; }
+  .section-title { font-size: 15px; font-weight: bold; color: #0f172a; margin: 18px 0 8px 0; border-left: 4px solid #0f766e; padding-left: 8px; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 12px; }
+  th { background: #f1f5f9; color: #334155; text-align: left; padding: 8px 10px; border-bottom: 2px solid #cbd5e1; font-weight: 600; }
+  td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; }
+  tr:nth-child(even) td { background: #fafafa; }
+  .status-badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; background: #dcfce7; color: #15803d; }
+  .footer { margin-top: 30px; padding-top: 14px; border-top: 1px dashed #cbd5e1; display: flex; justify-content: space-between; font-size: 11px; color: #64748b; }
+  .print-btn-bar { margin-bottom: 20px; text-align: right; }
+  .btn-print { background: #0f766e; color: white; border: none; padding: 8px 16px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 13px; }
+  @media print {
+    .print-btn-bar { display: none; }
+    body { padding: 0; }
+  }
+</style>
+</head>
+<body>
+<div class='print-btn-bar'><button class='btn-print' onclick='window.print()'>Print / Save as PDF</button></div>
+<div class='header'>
+  <div>
+    <div class='shop-title'>* Ankur Store</div>
+    <div class='shop-sub'>101 Health Avenue, Pune, MH 411038</div>
+    <div class='shop-sub'>Phone: +91 98765 43210 | GSTIN: 27ABCDE1234F1Z5 | D.L.: MH-PUN-123456 / MH-PUN-789012</div>
+  </div>
+  <div class='report-badge'>
+    <div>DAILY MASTER BACKUP AUDIT</div>
+    <div style='font-size:11px;font-weight:normal;color:#475569;margin-top:2px;'>11 September 2026, 10:07 PM</div>
+    <div style='font-size:11px;color:#0f766e;'>Status: <span class='status-badge'>VERIFIED & SECURED</span></div>
+  </div>
+</div>
+<div class='grid-cards'>
+  <div class='card'><div class='card-val'>33</div><div class='card-lbl'>Medicines Catalog</div></div>
+  <div class='card'><div class='card-val'>5670</div><div class='card-lbl'>Stock Units in Store</div></div>
+  <div class='card'><div class='card-val'>33</div><div class='card-lbl'>Registered Customers</div></div>
+  <div class='card'><div class='card-val'>0</div><div class='card-lbl'>Authorized Suppliers</div></div>
+</div>
+<div class='section-title'>* Unified Master Backup File Specifications</div>
+<table>
+  <tr><th>Property</th><th>Specification Details</th><th>Verification State</th></tr>
+  <tr><td><b>Master Backup File</b></td><td><code>backups\medical_shop_master_backup.json</code></td><td><span class='status-badge'>Single Master File</span></td></tr>
+  <tr><td><b>File Size</b></td><td>145 KB</td><td><span class='status-badge'>Complete</span></td></tr>
+  <tr><td><b>Engine & Sync Mode</b></td><td>JSON Master Store (Local & Mobile Sync Active)</td><td><span class='status-badge'>Protected</span></td></tr>
+</table>
+<div class='section-title'>* Database Collections & Records Summary</div>
+<table>
+  <tr><th>Collection Name</th><th>Record Count</th><th>Status</th><th>Integrity Check</th></tr>
+  <tr><td>Medicines & Formulations</td><td>33</td><td>Active</td><td>Pass (100%)</td></tr>
+  <tr><td>Inventory Batches & Expiries</td><td>34</td><td>Active</td><td>Pass (100%)</td></tr>
+  <tr><td>Sales & Invoices</td><td>10</td><td>Active</td><td>Pass (100%)</td></tr>
+  <tr><td>Customer Ledger</td><td>33</td><td>Active</td><td>Pass (100%)</td></tr>
+  <tr><td>Supplier Profiles</td><td>0</td><td>Active</td><td>Pass (100%)</td></tr>
+  <tr><td>Store Configuration & Legal</td><td>1</td><td>Active</td><td>Pass (100%)</td></tr>
+</table>
+<div class='footer'>
+  <div>Aarogyam Medical Billing & POS System ? Daily Data Security Protocol</div>
+  <div>Authorized Signatory: __________________________</div>
+</div>
+</body>
+</html>
