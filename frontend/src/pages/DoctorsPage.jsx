@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { api } from '../api';
 import {
   Stethoscope,
@@ -25,7 +25,13 @@ import {
   Activity,
   Filter,
   Check,
-  AlertCircle
+  AlertCircle,
+  AlertTriangle,
+  Upload,
+  Download,
+  FileJson,
+  RefreshCw,
+  Sparkles
 } from 'lucide-react';
 import { posSound } from '../utils/sound';
 import DoctorFormModal from '../components/DoctorFormModal';
@@ -48,6 +54,12 @@ export default function DoctorsPage() {
 
   // Quick Dossier View Modal
   const [viewingDoctor, setViewingDoctor] = useState(null);
+
+  // Import / Export State
+  const [importing, setImporting] = useState(false);
+  const [importSummary, setImportSummary] = useState(null);
+  const [isImportSummaryOpen, setIsImportSummaryOpen] = useState(false);
+  const importFileInputRef = useRef(null);
 
   const fetchDoctors = async () => {
     setLoading(true);
@@ -125,6 +137,57 @@ export default function DoctorsPage() {
     }
   };
 
+  // ── Import Sample Doctors Logic ──
+  const executeDoctorImport = async (file = null) => {
+    setImporting(true);
+    try {
+      const res = await api.importSampleDoctors(file);
+      if (res.success && res.summary) {
+        posSound.playSuccess();
+        setImportSummary(res.summary);
+        setIsImportSummaryOpen(true);
+        fetchDoctors();
+        if (viewMode === 'revenue') fetchRevenue();
+      } else {
+        throw new Error(res.message || 'Import failed.');
+      }
+    } catch (err) {
+      alert(`Import error: ${err.message || 'Failed to import sample doctors'}`);
+      posSound.playWarning();
+    } finally {
+      setImporting(false);
+      if (importFileInputRef.current) {
+        importFileInputRef.current.value = '';
+      }
+    }
+  };
+
+  const handleImportSampleClick = () => {
+    const useDefault = confirm(
+      "Import 10 Sample Doctors:\n\nClick 'OK' to load the standard 10 sample doctors (sample_doctors.json) across 10 medical specializations.\n\nClick 'Cancel' if you want to browse and select a custom JSON file."
+    );
+    if (useDefault) {
+      executeDoctorImport(null);
+    } else {
+      importFileInputRef.current?.click();
+    }
+  };
+
+  const handleFileSelected = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!confirm(`Confirm importing doctors from file '${file.name}'?`)) {
+      e.target.value = '';
+      return;
+    }
+    executeDoctorImport(file);
+  };
+
+  const handleExportDoctors = () => {
+    posSound.playClick();
+    window.open('/api/doctors/export-json', '_blank');
+  };
+
   // Metrics computation
   const availableCount = doctors.filter((d) => (d.availabilityStatus || 'Available') === 'Available').length;
   const onLeaveCount = doctors.filter((d) => (d.availabilityStatus || '') === 'On Leave').length;
@@ -159,7 +222,16 @@ export default function DoctorsPage() {
           </div>
         </div>
 
-        <div className="flex items-center gap-2.5 shrink-0">
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+          {/* Hidden File Input for Custom JSON Upload */}
+          <input
+            ref={importFileInputRef}
+            type="file"
+            accept=".json,application/json"
+            className="hidden"
+            onChange={handleFileSelected}
+          />
+
           {/* Mode Switcher */}
           <div className="bg-slate-200/80 p-1 rounded-2xl flex items-center gap-1 text-xs font-bold text-slate-600">
             <button
@@ -181,6 +253,34 @@ export default function DoctorsPage() {
             </button>
           </div>
 
+          {/* Export Doctors to JSON Button */}
+          <button
+            type="button"
+            onClick={handleExportDoctors}
+            className="px-3.5 py-2.5 bg-white hover:bg-slate-100 text-slate-700 font-bold text-xs rounded-2xl border border-slate-200 transition shadow-2xs flex items-center gap-1.5 active:scale-95"
+            title="Export all doctor records to JSON file"
+          >
+            <Download className="w-4 h-4 text-slate-500" />
+            <span>Export Doctors</span>
+          </button>
+
+          {/* Import 10 Sample Doctors Button */}
+          <button
+            type="button"
+            disabled={importing}
+            onClick={handleImportSampleClick}
+            className="px-4 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold text-xs rounded-2xl transition shadow-md shadow-emerald-600/25 flex items-center gap-2 active:scale-95 disabled:opacity-60"
+            title="Import 10 realistic sample doctor records from JSON"
+          >
+            {importing ? (
+              <RefreshCw className="w-4 h-4 animate-spin text-white" />
+            ) : (
+              <FileJson className="w-4 h-4 text-emerald-200" />
+            )}
+            <span>{importing ? 'Importing Doctors...' : 'Import 10 Sample Doctors'}</span>
+          </button>
+
+          {/* Register New Doctor Button */}
           <button
             onClick={handleOpenAdd}
             className="px-5 py-2.5 bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 hover:from-blue-700 hover:to-indigo-700 text-white font-extrabold text-xs rounded-2xl transition shadow-md shadow-blue-600/25 flex items-center gap-2 active:scale-95"
@@ -682,6 +782,134 @@ export default function DoctorsPage() {
                   className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold text-xs transition flex items-center gap-1.5"
                 >
                   <Edit className="w-3.5 h-3.5" /> Edit Profile
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ── Import Summary Modal ── */}
+      {isImportSummaryOpen && importSummary && (
+        <div
+          className="fixed inset-0 z-[1000] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-fade-in"
+          onClick={() => setIsImportSummaryOpen(false)}
+        >
+          <div
+            className="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl flex flex-col max-h-[85vh] overflow-hidden border border-slate-200"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Modal Header */}
+            <div className="bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 px-6 py-4 flex items-center justify-between text-white">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-2xl bg-white/20 flex items-center justify-center font-bold">
+                  <FileJson className="w-5 h-5 text-white" />
+                </div>
+                <div>
+                  <h3 className="font-black text-base leading-tight">
+                    Doctor JSON Import Summary
+                  </h3>
+                  <p className="text-[11px] text-emerald-100 font-medium">
+                    Import executed at {new Date(importSummary.import_timestamp).toLocaleString('en-IN')}
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsImportSummaryOpen(false)}
+                className="w-8 h-8 rounded-xl bg-white/20 hover:bg-white/35 text-white flex items-center justify-center transition"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Modal Body */}
+            <div className="p-6 overflow-y-auto space-y-4 text-xs">
+              {/* Stat Cards */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <div className="p-3 bg-slate-50 border border-slate-200 rounded-2xl text-center">
+                  <span className="text-[10px] text-slate-500 font-bold uppercase block">Total Records</span>
+                  <span className="text-xl font-black font-mono text-slate-900">{importSummary.total_records}</span>
+                </div>
+                <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-2xl text-center">
+                  <span className="text-[10px] text-emerald-700 font-bold uppercase block">Successfully Imported</span>
+                  <span className="text-xl font-black font-mono text-emerald-700">{importSummary.imported_count}</span>
+                </div>
+                <div className="p-3 bg-amber-50 border border-amber-200 rounded-2xl text-center">
+                  <span className="text-[10px] text-amber-700 font-bold uppercase block">Skipped (Duplicate)</span>
+                  <span className="text-xl font-black font-mono text-amber-700">{importSummary.skipped_count}</span>
+                </div>
+                <div className="p-3 bg-rose-50 border border-rose-200 rounded-2xl text-center">
+                  <span className="text-[10px] text-rose-700 font-bold uppercase block">Failed Records</span>
+                  <span className="text-xl font-black font-mono text-rose-700">{importSummary.failed_count}</span>
+                </div>
+              </div>
+
+              {/* Imported List */}
+              {importSummary.imported_doctors && importSummary.imported_doctors.length > 0 && (
+                <div className="space-y-2">
+                  <span className="font-extrabold text-slate-900 text-xs flex items-center gap-1.5 text-emerald-800">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                    Successfully Added ({importSummary.imported_doctors.length} Doctors)
+                  </span>
+                  <div className="max-h-44 overflow-y-auto space-y-1.5 p-2 bg-slate-50 rounded-2xl border border-slate-200">
+                    {importSummary.imported_doctors.map((d, i) => (
+                      <div key={i} className="px-3 py-1.5 bg-white rounded-xl border border-slate-100 flex items-center justify-between text-[11px]">
+                        <div>
+                          <span className="font-extrabold text-slate-900">{d.name}</span>
+                          <span className="font-mono text-slate-400 text-[10px] ml-1.5">[{d.doctor_id}]</span>
+                          <span className="text-slate-500 text-[10px] ml-2">• {d.specialization}</span>
+                        </div>
+                        <span className="font-mono font-bold text-emerald-700">₹{d.fee}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Skipped List */}
+              {importSummary.skipped_doctors && importSummary.skipped_doctors.length > 0 && (
+                <div className="space-y-2">
+                  <span className="font-extrabold text-slate-900 text-xs flex items-center gap-1.5 text-amber-800">
+                    <AlertTriangle className="w-4 h-4 text-amber-600" />
+                    Skipped Records — Duplicate Protection ({importSummary.skipped_doctors.length} Records)
+                  </span>
+                  <div className="max-h-40 overflow-y-auto space-y-1.5 p-2 bg-amber-50/50 rounded-2xl border border-amber-200">
+                    {importSummary.skipped_doctors.map((s, i) => (
+                      <div key={i} className="px-3 py-1.5 bg-white rounded-xl border border-amber-100 flex items-center justify-between text-[11px]">
+                        <span className="font-bold text-slate-800">[{s.doctor_id}] {s.name}</span>
+                        <span className="text-[10px] text-amber-700 font-semibold">{s.reason}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Error Breakdown */}
+              {importSummary.errors && importSummary.errors.length > 0 && (
+                <div className="space-y-2">
+                  <span className="font-extrabold text-slate-900 text-xs flex items-center gap-1.5 text-rose-800">
+                    <AlertCircle className="w-4 h-4 text-rose-600" />
+                    Validation &amp; Parsing Errors ({importSummary.errors.length})
+                  </span>
+                  <div className="max-h-36 overflow-y-auto space-y-1 p-2 bg-rose-50/50 rounded-2xl border border-rose-200">
+                    {importSummary.errors.map((err, i) => (
+                      <div key={i} className="text-[11px] text-rose-700 font-medium px-2 py-1">
+                        • {err}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
+                <span>Database: medical_shop_store.json (Normalized tables)</span>
+                <button
+                  type="button"
+                  onClick={() => setIsImportSummaryOpen(false)}
+                  className="px-5 py-2 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl transition text-xs active:scale-95"
+                >
+                  Close &amp; View Doctor Directory
                 </button>
               </div>
             </div>
