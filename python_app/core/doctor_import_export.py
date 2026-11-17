@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """
-Aarogyam Medical Billing ERP - Doctor JSON Import & Export Module
-Validates, deduplicates, and synchronizes normalized doctor records from/to JSON files.
+Aarogyam Medical Billing ERP - Doctor JSON & CSV Import/Export Hub
+Coordinates validation, deduplication, CSV/JSON/PDF import/export operations,
+and synchronizes normalized doctor records.
 """
 
 import os
@@ -16,6 +17,28 @@ from .database import JSONDatabase, get_iso_now
 from .models import (
     Doctor, DoctorQualification, DoctorSpecialization,
     DoctorSchedule, DoctorFee, DoctorAccount
+)
+from .doctor_validation import (
+    validate_doctor_record,
+    clean_mobile_number,
+    sanitize_for_csv
+)
+from .doctor_csv_handler import (
+    parse_and_validate_doctor_csv,
+    export_doctors_to_csv
+)
+from .doctor_json_handler import (
+    parse_and_validate_doctor_json,
+    export_doctors_to_json_data
+)
+from .doctor_pdf_handler import (
+    generate_doctor_directory_pdf,
+    generate_doctor_detailed_pdf
+)
+from .doctor_import_service import (
+    commit_import_records,
+    get_import_export_history,
+    record_history_entry
 )
 
 REQUIRED_DOCTOR_FIELDS = [

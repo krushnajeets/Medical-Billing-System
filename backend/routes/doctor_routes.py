@@ -9,11 +9,23 @@ import re
 import json
 from datetime import datetime, timezone
 from fastapi import APIRouter, HTTPException, Query, UploadFile, File, Response
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 from typing import Optional, List, Dict, Any
 from backend.database_adapter import get_db, doctor_to_dict
 from python_app.core.models import Doctor
-from python_app.core.doctor_import_export import import_sample_doctors, export_doctors_to_json
+from python_app.core.doctor_import_export import (
+    import_sample_doctors,
+    export_doctors_to_json,
+    parse_and_validate_doctor_csv,
+    parse_and_validate_doctor_json,
+    export_doctors_to_csv,
+    generate_doctor_directory_pdf,
+    generate_doctor_detailed_pdf,
+    commit_import_records,
+    get_import_export_history,
+    record_history_entry
+)
 
 router = APIRouter(prefix="/api/doctors", tags=["Doctors"])
 
@@ -121,6 +133,13 @@ class DoctorFullRequest(BaseModel):
 class ValidateRegRequest(BaseModel):
     registrationNumber: str
     excludeId: Optional[str] = ""
+
+class CommitImportRequest(BaseModel):
+    rows: List[Dict[str, Any]]
+    updateExisting: Optional[bool] = False
+    performedBy: Optional[str] = "Administrator"
+    sourceFileName: Optional[str] = "import_file"
+    sourceFormat: Optional[str] = "CSV"
 
 # ==================== Helper Validation Functions ====================
 
@@ -398,10 +417,29 @@ async def import_sample_doctors_endpoint(file: Optional[UploadFile] = None):
     }
 
 @router.get("/export-json")
-def export_doctors_endpoint():
-    """Exports all existing doctor records into a structured JSON file."""
+def export_doctors_endpoint(
+    ids: str = Query("", description="Comma-separated doctor IDs to export"),
+    department: str = Query("", description="Filter by department"),
+    specialization: str = Query("", description="Filter by specialization"),
+    status: str = Query("", description="Filter by status")
+):
+    """Exports doctor records into structured JSON format with optional filtering."""
     db = get_db()
-    data = export_doctors_to_json(db=db)
+    filtered_docs = get_filtered_doctors_list(db, ids=ids, department=department, specialization=specialization, status=status)
+    from python_app.core.doctor_json_handler import export_doctors_to_json_data
+    data = export_doctors_to_json_data(filtered_docs)
+    
+    record_history_entry(
+        operation_type="EXPORT_JSON",
+        file_name=f"doctors_export_{len(filtered_docs)}.json",
+        file_format="JSON",
+        total_records=len(filtered_docs),
+        exported_count=len(filtered_docs),
+        status="SUCCESS",
+        details=f"Exported {len(filtered_docs)} doctor records to JSON",
+        db=db
+    )
+
     formatted_json = json.dumps(data, indent=2)
     return Response(
         content=formatted_json,
@@ -410,3 +448,224 @@ def export_doctors_endpoint():
             "Content-Disposition": f"attachment; filename=aarogyam_doctors_export_{datetime.now(timezone.utc).strftime('%Y%m%d_%H%M%S')}.json"
         }
     )
+
+def get_filtered_doctors_list(
+    db,
+    ids: str = "",
+    department: str = "",
+    specialization: str = "",
+    status: str = ""
+) -> List[Dict[str, Any]]:
+    db.load()
+    raw_doctors = db.get_doctors()
+    all_docs = [doctor_to_dict(d, db=db) for d in raw_doctors]
+
+    target_ids = {x.strip().upper() for x in ids.split(",") if x.strip()} if ids else set()
+    dept_filter = department.strip().lower() if department and department != "all" else ""
+    spec_filter = specialization.strip().lower() if specialization and specialization != "all" else ""
+    status_filter = status.strip().lower() if status and status != "all" else ""
+
+    result = []
+    for d in all_docs:
+        d_id = str(d.get("doctorId") or d.get("id") or "").strip().upper()
+        if target_ids and d_id not in target_ids:
+            continue
+        if dept_filter and d.get("department", "").strip().lower() != dept_filter:
+            continue
+        if spec_filter and d.get("specialization", "").strip().lower() != spec_filter:
+            continue
+        if status_filter:
+            cur_avail = str(d.get("availabilityStatus", "")).strip().lower()
+            cur_acc = str(d.get("status", "")).strip().lower()
+            if status_filter in ("active", "available"):
+                if cur_avail not in ("available", "active") and cur_acc != "active":
+                    continue
+            elif status_filter in ("inactive", "on leave"):
+                if cur_avail not in ("on leave", "inactive") and cur_acc != "inactive":
+                    continue
+            elif status_filter != cur_avail and status_filter != cur_acc:
+                continue
+        result.append(d)
+    return result
+
+# ==================== Unified Import & Export Endpoints ====================
+
+@router.post("/import/preview")
+async def preview_doctor_import(
+    file: Optional[UploadFile] = File(None)
+):
+    """
+    Parses an uploaded CSV or JSON file without writing to the database.
+    Returns preview records with validation status, duplicate detection reasons, and error breakdown.
+    """
+    if not file or not file.filename:
+        raise HTTPException(status_code=400, detail="Please upload a CSV or JSON file to preview.")
+
+    filename = file.filename.lower()
+    try:
+        content = await file.read()
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=f"Failed to read uploaded file: {str(e)}")
+
+    db = get_db()
+
+    if filename.endswith(".csv"):
+        preview_res = parse_and_validate_doctor_csv(content, db=db)
+        preview_res['format'] = 'CSV'
+        preview_res['filename'] = file.filename
+        return preview_res
+    elif filename.endswith(".json"):
+        preview_res = parse_and_validate_doctor_json(content, db=db)
+        preview_res['format'] = 'JSON'
+        preview_res['filename'] = file.filename
+        return preview_res
+    else:
+        # Try inspecting content heuristic
+        first_char = content.strip()[:1]
+        if first_char in (b'{', b'['):
+            preview_res = parse_and_validate_doctor_json(content, db=db)
+            preview_res['format'] = 'JSON'
+            preview_res['filename'] = file.filename
+            return preview_res
+        elif b',' in content[:500] or b';' in content[:500]:
+            preview_res = parse_and_validate_doctor_csv(content, db=db)
+            preview_res['format'] = 'CSV'
+            preview_res['filename'] = file.filename
+            return preview_res
+        else:
+            raise HTTPException(status_code=400, detail="Unsupported file format. Please upload a .csv or .json file.")
+
+@router.post("/import/commit")
+def commit_doctor_import(req: CommitImportRequest):
+    """
+    Commits selected doctor records from the import preview into the database.
+    Supports atomic transactions, rollback, duplicate skipping, and optional update mode.
+    """
+    if not req.rows:
+        raise HTTPException(status_code=400, detail="No doctor records provided for import.")
+
+    db = get_db()
+    summary = commit_import_records(
+        selected_rows=req.rows,
+        update_existing=req.updateExisting or False,
+        performed_by=req.performedBy or "Administrator",
+        source_filename=req.sourceFileName or "import_file",
+        source_format=req.sourceFormat or "CSV",
+        db=db
+    )
+    return {
+        "success": True,
+        "message": f"Successfully processed {summary['total_selected']} records: {summary['imported_count']} imported, {summary['updated_count']} updated, {summary['skipped_count']} skipped.",
+        "summary": summary
+    }
+
+@router.get("/export/csv")
+def export_doctors_csv_endpoint(
+    ids: str = Query("", description="Comma-separated doctor IDs to export"),
+    department: str = Query("", description="Filter by department"),
+    specialization: str = Query("", description="Filter by specialization"),
+    status: str = Query("", description="Filter by status")
+):
+    """Exports doctor records into formula-injection-safe CSV with UTF-8-SIG encoding."""
+    db = get_db()
+    filtered_docs = get_filtered_doctors_list(db, ids=ids, department=department, specialization=specialization, status=status)
+    csv_bytes = export_doctors_to_csv(filtered_docs, filter_label=department or specialization or "All")
+
+    record_history_entry(
+        operation_type="EXPORT_CSV",
+        file_name=f"doctors_export_{len(filtered_docs)}.csv",
+        file_format="CSV",
+        total_records=len(filtered_docs),
+        exported_count=len(filtered_docs),
+        status="SUCCESS",
+        details=f"Exported {len(filtered_docs)} doctor records to CSV",
+        db=db
+    )
+
+    filename = f"aarogyam_doctors_export_{datetime.now(timezone.utc).strftime('%Y%m%d_%H%M%S')}.csv"
+    return Response(
+        content=csv_bytes,
+        media_type="text/csv",
+        headers={
+            "Content-Disposition": f"attachment; filename={filename}"
+        }
+    )
+
+@router.get("/export/pdf")
+def export_doctors_pdf_endpoint(
+    type: str = Query("summary", description="Report type: summary or detailed"),
+    ids: str = Query("", description="Comma-separated doctor IDs to export"),
+    department: str = Query("", description="Filter by department"),
+    specialization: str = Query("", description="Filter by specialization"),
+    status: str = Query("", description="Filter by status")
+):
+    """Generates a professional hospital doctor report PDF (Summary Directory or Detailed Profiles)."""
+    db = get_db()
+    filtered_docs = get_filtered_doctors_list(db, ids=ids, department=department, specialization=specialization, status=status)
+
+    if type == "detailed":
+        pdf_bytes = generate_doctor_detailed_pdf(filtered_docs)
+        report_label = "Detailed Profiles"
+        filename_prefix = "aarogyam_doctors_dossier"
+    else:
+        filter_str = f"{department or specialization or status or 'All Doctors'}"
+        pdf_bytes = generate_doctor_directory_pdf(filtered_docs, report_filter=filter_str)
+        report_label = "Summary Directory"
+        filename_prefix = "aarogyam_doctor_directory"
+
+    record_history_entry(
+        operation_type="EXPORT_PDF",
+        file_name=f"{filename_prefix}_{len(filtered_docs)}.pdf",
+        file_format="PDF",
+        total_records=len(filtered_docs),
+        exported_count=len(filtered_docs),
+        status="SUCCESS",
+        details=f"Generated {report_label} PDF for {len(filtered_docs)} doctors",
+        db=db
+    )
+
+    filename = f"{filename_prefix}_{datetime.now(timezone.utc).strftime('%Y%m%d_%H%M%S')}.pdf"
+    return Response(
+        content=pdf_bytes,
+        media_type="application/pdf",
+        headers={
+            "Content-Disposition": f"attachment; filename={filename}"
+        }
+    )
+
+@router.get("/templates/csv")
+def download_csv_template():
+    """Serves doctor_import_template.csv for client download."""
+    root_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    path = os.path.join(root_dir, "templates", "doctor_import_template.csv")
+    if not os.path.exists(path):
+        raise HTTPException(status_code=404, detail="CSV template file not found.")
+    return FileResponse(
+        path=path,
+        media_type="text/csv",
+        filename="doctor_import_template.csv"
+    )
+
+@router.get("/templates/json")
+def download_json_template():
+    """Serves doctor_import_template.json for client download."""
+    root_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    path = os.path.join(root_dir, "templates", "doctor_import_template.json")
+    if not os.path.exists(path):
+        raise HTTPException(status_code=404, detail="JSON template file not found.")
+    return FileResponse(
+        path=path,
+        media_type="application/json",
+        filename="doctor_import_template.json"
+    )
+
+@router.get("/history")
+def get_history_endpoint():
+    """Retrieves full import and export audit log."""
+    db = get_db()
+    history = get_import_export_history(db=db)
+    return {
+        "success": True,
+        "count": len(history),
+        "history": history
+    }

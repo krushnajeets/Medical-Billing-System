@@ -2230,6 +2230,666 @@
         "newValue": "{\"imported_count\": 10, \"skipped_count\": 0}",
         "terminalName": "Python Desktop Client",
         "timestamp": "2026-11-16T16:25:56Z"
+      },
+      {
+        "_id": "e9eed2e2-4731-4235-a7d9-d7f111d9b315",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTOR_DELETED",
+        "entity": "Doctor",
+        "entityId": "DOC-0001",
+        "oldValue": "DOC-0001",
+        "newValue": "",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-17T15:14:13Z"
+      },
+      {
+        "_id": "e76a8c2f-f5aa-4560-8cb6-717caa58c6b9",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTOR_DELETED",
+        "entity": "Doctor",
+        "entityId": "DOC-0002",
+        "oldValue": "DOC-0002",
+        "newValue": "",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-17T15:14:13Z"
+      },
+      {
+        "_id": "6dba496c-9b57-4e68-95d4-b79f24eb3535",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTOR_DELETED",
+        "entity": "Doctor",
+        "entityId": "DOC-0003",
+        "oldValue": "DOC-0003",
+        "newValue": "",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-17T15:14:13Z"
+      },
+      {
+        "_id": "a76bf2d3-dda6-4277-b5f2-98d8574f87f8",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTOR_DELETED",
+        "entity": "Doctor",
+        "entityId": "DOC-0004",
+        "oldValue": "DOC-0004",
+        "newValue": "",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-17T15:14:13Z"
+      },
+      {
+        "_id": "26887497-b337-4e3a-af8d-7312c058d43c",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTOR_DELETED",
+        "entity": "Doctor",
+        "entityId": "DOC-0005",
+        "oldValue": "DOC-0005",
+        "newValue": "",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-17T15:14:13Z"
+      },
+      {
+        "_id": "03dc216e-daa1-4f69-9edf-cb13cc5a7cc4",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTOR_DELETED",
+        "entity": "Doctor",
+        "entityId": "DOC-0006",
+        "oldValue": "DOC-0006",
+        "newValue": "",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-17T15:14:13Z"
+      },
+      {
+        "_id": "99ea0bec-7e8b-4a4a-bb83-a5973673e0f3",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTOR_DELETED",
+        "entity": "Doctor",
+        "entityId": "DOC-0007",
+        "oldValue": "DOC-0007",
+        "newValue": "",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-17T15:14:13Z"
+      },
+      {
+        "_id": "3b3042c1-370b-447d-8df8-856c162acd45",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTOR_DELETED",
+        "entity": "Doctor",
+        "entityId": "DOC-0008",
+        "oldValue": "DOC-0008",
+        "newValue": "",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-17T15:14:13Z"
+      },
+      {
+        "_id": "b0b0d693-6ac8-4693-8f7a-32d09c891176",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTOR_DELETED",
+        "entity": "Doctor",
+        "entityId": "DOC-0009",
+        "oldValue": "DOC-0009",
+        "newValue": "",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-17T15:14:13Z"
+      },
+      {
+        "_id": "af9d0959-cfcb-4e98-8543-845bcb8b9378",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTOR_DELETED",
+        "entity": "Doctor",
+        "entityId": "DOC-0010",
+        "oldValue": "DOC-0010",
+        "newValue": "",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-17T15:14:13Z"
+      },
+      {
+        "_id": "7f688043-6cbc-4df9-9e64-cb1a10d67752",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTORS_SAMPLE_IMPORTED",
+        "entity": "Doctor",
+        "entityId": "BATCH",
+        "oldValue": "",
+        "newValue": "{\"imported_count\": 10, \"skipped_count\": 0}",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-17T15:14:14Z"
+      },
+      {
+        "_id": "ce4fb46b-47e8-438c-a89a-6769194ea98f",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTOR_DELETED",
+        "entity": "Doctor",
+        "entityId": "TEST-CSV-0001",
+        "oldValue": "TEST-CSV-0001",
+        "newValue": "",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-17T15:14:47Z"
+      },
+      {
+        "_id": "a0378ff2-a085-4dc7-96e9-78c5c5eba275",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTOR_DELETED",
+        "entity": "Doctor",
+        "entityId": "TEST-CSV-0002",
+        "oldValue": "TEST-CSV-0002",
+        "newValue": "",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-17T15:14:47Z"
+      },
+      {
+        "_id": "da3d2bdd-9004-4f4a-83dd-daa499ae5bf2",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTOR_DELETED",
+        "entity": "Doctor",
+        "entityId": "TEST-CSV-0003",
+        "oldValue": "TEST-CSV-0003",
+        "newValue": "",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-17T15:14:47Z"
+      },
+      {
+        "_id": "904cee0b-3ac8-48e9-a67a-38fc86c7488f",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTOR_DELETED",
+        "entity": "Doctor",
+        "entityId": "TEST-CSV-0004",
+        "oldValue": "TEST-CSV-0004",
+        "newValue": "",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-17T15:14:47Z"
+      },
+      {
+        "_id": "31282fad-9706-4d4f-91f9-7771c552961a",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTOR_DELETED",
+        "entity": "Doctor",
+        "entityId": "TEST-CSV-0005",
+        "oldValue": "TEST-CSV-0005",
+        "newValue": "",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-17T15:14:47Z"
+      },
+      {
+        "_id": "42fb5eee-dde5-4d33-a8a5-67d5a0c56482",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTOR_DELETED",
+        "entity": "Doctor",
+        "entityId": "TEST-CSV-0006",
+        "oldValue": "TEST-CSV-0006",
+        "newValue": "",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-17T15:14:47Z"
+      },
+      {
+        "_id": "6b074b5b-6a2d-45b8-8463-68a576009f57",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTOR_DELETED",
+        "entity": "Doctor",
+        "entityId": "TEST-CSV-0007",
+        "oldValue": "TEST-CSV-0007",
+        "newValue": "",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-17T15:14:47Z"
+      },
+      {
+        "_id": "6849d27d-5953-40d9-83da-b05db11a655b",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTOR_DELETED",
+        "entity": "Doctor",
+        "entityId": "TEST-CSV-0008",
+        "oldValue": "TEST-CSV-0008",
+        "newValue": "",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-17T15:14:47Z"
+      },
+      {
+        "_id": "0e0c6092-d27b-419d-a49d-e9c6b6acdfef",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTOR_DELETED",
+        "entity": "Doctor",
+        "entityId": "TEST-CSV-0009",
+        "oldValue": "TEST-CSV-0009",
+        "newValue": "",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-17T15:14:47Z"
+      },
+      {
+        "_id": "03a996c6-4498-4080-9881-ea8b85015734",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTOR_DELETED",
+        "entity": "Doctor",
+        "entityId": "TEST-CSV-0010",
+        "oldValue": "TEST-CSV-0010",
+        "newValue": "",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-17T15:14:47Z"
+      },
+      {
+        "_id": "7b74c8e4-1687-436c-8bc6-f72b4b355663",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTOR_DELETED",
+        "entity": "Doctor",
+        "entityId": "DOC-TWICE-1",
+        "oldValue": "DOC-TWICE-1",
+        "newValue": "",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-17T15:14:48Z"
+      },
+      {
+        "_id": "d1228323-4ece-4afa-a704-d73daa667ea7",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTOR_DELETED",
+        "entity": "Doctor",
+        "entityId": "TEST-CSV-0001",
+        "oldValue": "TEST-CSV-0001",
+        "newValue": "",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-17T15:14:48Z"
+      },
+      {
+        "_id": "bf0e3983-8b58-41bd-9f98-8e657394ecd9",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTOR_DELETED",
+        "entity": "Doctor",
+        "entityId": "TEST-CSV-0002",
+        "oldValue": "TEST-CSV-0002",
+        "newValue": "",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-17T15:14:48Z"
+      },
+      {
+        "_id": "c0a4b2aa-9c64-4ed5-b8bb-47cc5ae6bf27",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTOR_DELETED",
+        "entity": "Doctor",
+        "entityId": "TEST-CSV-0003",
+        "oldValue": "TEST-CSV-0003",
+        "newValue": "",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-17T15:14:48Z"
+      },
+      {
+        "_id": "9bd3d529-c570-4835-acb8-083a30241d30",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTOR_DELETED",
+        "entity": "Doctor",
+        "entityId": "TEST-CSV-0004",
+        "oldValue": "TEST-CSV-0004",
+        "newValue": "",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-17T15:14:48Z"
+      },
+      {
+        "_id": "05fa1689-b1b9-4f8e-b85a-a1a10c2b1207",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTOR_DELETED",
+        "entity": "Doctor",
+        "entityId": "TEST-CSV-0005",
+        "oldValue": "TEST-CSV-0005",
+        "newValue": "",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-17T15:14:48Z"
+      },
+      {
+        "_id": "5914cdae-bb47-4b22-a6f7-7a7f835caa44",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTOR_DELETED",
+        "entity": "Doctor",
+        "entityId": "TEST-CSV-0006",
+        "oldValue": "TEST-CSV-0006",
+        "newValue": "",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-17T15:14:48Z"
+      },
+      {
+        "_id": "bb0af7a6-25d5-4215-9312-c56515fb9d9b",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTOR_DELETED",
+        "entity": "Doctor",
+        "entityId": "TEST-CSV-0007",
+        "oldValue": "TEST-CSV-0007",
+        "newValue": "",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-17T15:14:48Z"
+      },
+      {
+        "_id": "10c36f01-05e6-4048-80d6-b8d210335af9",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTOR_DELETED",
+        "entity": "Doctor",
+        "entityId": "TEST-CSV-0008",
+        "oldValue": "TEST-CSV-0008",
+        "newValue": "",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-17T15:14:48Z"
+      },
+      {
+        "_id": "5c01d067-e1c8-496f-93e6-be5996dc6a8b",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTOR_DELETED",
+        "entity": "Doctor",
+        "entityId": "TEST-CSV-0009",
+        "oldValue": "TEST-CSV-0009",
+        "newValue": "",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-17T15:14:48Z"
+      },
+      {
+        "_id": "5106b851-1217-46c6-a736-c785f0bc1e64",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTOR_DELETED",
+        "entity": "Doctor",
+        "entityId": "TEST-CSV-0010",
+        "oldValue": "TEST-CSV-0010",
+        "newValue": "",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-17T15:14:48Z"
+      },
+      {
+        "_id": "b31250d7-79ec-4691-bb37-9f6a0f888106",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTOR_DELETED",
+        "entity": "Doctor",
+        "entityId": "DOC-TWICE-1",
+        "oldValue": "DOC-TWICE-1",
+        "newValue": "",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-17T15:14:49Z"
+      },
+      {
+        "_id": "0b4bd568-e81c-413c-b8bb-e4e1af2b722f",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTOR_DELETED",
+        "entity": "Doctor",
+        "entityId": "DOC-0001",
+        "oldValue": "DOC-0001",
+        "newValue": "",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-17T15:14:58Z"
+      },
+      {
+        "_id": "cb3e2603-7071-4891-881d-8579685b817d",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTOR_DELETED",
+        "entity": "Doctor",
+        "entityId": "DOC-0002",
+        "oldValue": "DOC-0002",
+        "newValue": "",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-17T15:14:58Z"
+      },
+      {
+        "_id": "8ced86f2-497e-4bfc-98c5-61e623d8659c",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTOR_DELETED",
+        "entity": "Doctor",
+        "entityId": "DOC-0003",
+        "oldValue": "DOC-0003",
+        "newValue": "",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-17T15:14:58Z"
+      },
+      {
+        "_id": "424eb5db-a0a6-4546-b281-013bd0519543",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTOR_DELETED",
+        "entity": "Doctor",
+        "entityId": "DOC-0004",
+        "oldValue": "DOC-0004",
+        "newValue": "",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-17T15:14:58Z"
+      },
+      {
+        "_id": "3be3dd78-23b0-4653-b7d9-a71a7557fe9a",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTOR_DELETED",
+        "entity": "Doctor",
+        "entityId": "DOC-0005",
+        "oldValue": "DOC-0005",
+        "newValue": "",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-17T15:14:58Z"
+      },
+      {
+        "_id": "7abcedcc-a179-4358-9272-0ac68c4cc5c7",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTOR_DELETED",
+        "entity": "Doctor",
+        "entityId": "DOC-0006",
+        "oldValue": "DOC-0006",
+        "newValue": "",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-17T15:14:58Z"
+      },
+      {
+        "_id": "78eac628-6d8a-4f17-b865-66a98f7a1760",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTOR_DELETED",
+        "entity": "Doctor",
+        "entityId": "DOC-0007",
+        "oldValue": "DOC-0007",
+        "newValue": "",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-17T15:14:58Z"
+      },
+      {
+        "_id": "0c5db531-ec3a-43c7-9cd0-b0e3c6c4feb7",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTOR_DELETED",
+        "entity": "Doctor",
+        "entityId": "DOC-0008",
+        "oldValue": "DOC-0008",
+        "newValue": "",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-17T15:14:58Z"
+      },
+      {
+        "_id": "9d64c573-6a82-4be1-9c33-b13acd4634b1",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTOR_DELETED",
+        "entity": "Doctor",
+        "entityId": "DOC-0009",
+        "oldValue": "DOC-0009",
+        "newValue": "",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-17T15:14:58Z"
+      },
+      {
+        "_id": "256dad48-bae9-47b9-b8db-487a9fcdd7f9",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTOR_DELETED",
+        "entity": "Doctor",
+        "entityId": "DOC-0010",
+        "oldValue": "DOC-0010",
+        "newValue": "",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-17T15:14:58Z"
+      },
+      {
+        "_id": "1d21d374-5fc4-4bac-8acd-36f2f5c4a48b",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTORS_SAMPLE_IMPORTED",
+        "entity": "Doctor",
+        "entityId": "BATCH",
+        "oldValue": "",
+        "newValue": "{\"imported_count\": 10, \"skipped_count\": 0}",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-17T15:14:59Z"
+      },
+      {
+        "_id": "0042baa5-346e-4b2d-831c-25bf5097405c",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTOR_DELETED",
+        "entity": "Doctor",
+        "entityId": "TEST-CSV-0001",
+        "oldValue": "TEST-CSV-0001",
+        "newValue": "",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-17T15:15:32Z"
+      },
+      {
+        "_id": "ce9f76da-132a-4120-9b63-a1b03b58abbc",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTOR_DELETED",
+        "entity": "Doctor",
+        "entityId": "TEST-CSV-0002",
+        "oldValue": "TEST-CSV-0002",
+        "newValue": "",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-17T15:15:32Z"
+      },
+      {
+        "_id": "a9d92936-ce52-48f7-ac14-56f06bf2de53",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTOR_DELETED",
+        "entity": "Doctor",
+        "entityId": "TEST-CSV-0003",
+        "oldValue": "TEST-CSV-0003",
+        "newValue": "",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-17T15:15:32Z"
+      },
+      {
+        "_id": "8ebf5ff7-f596-4d94-a72d-d93e9c32cdf4",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTOR_DELETED",
+        "entity": "Doctor",
+        "entityId": "TEST-CSV-0004",
+        "oldValue": "TEST-CSV-0004",
+        "newValue": "",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-17T15:15:32Z"
+      },
+      {
+        "_id": "60ad5bf9-acfc-4f98-af55-ec8c627502dc",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTOR_DELETED",
+        "entity": "Doctor",
+        "entityId": "TEST-CSV-0005",
+        "oldValue": "TEST-CSV-0005",
+        "newValue": "",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-17T15:15:32Z"
+      },
+      {
+        "_id": "70f7b301-1deb-4dc8-a273-d2bc215b84ff",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTOR_DELETED",
+        "entity": "Doctor",
+        "entityId": "TEST-CSV-0006",
+        "oldValue": "TEST-CSV-0006",
+        "newValue": "",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-17T15:15:32Z"
+      },
+      {
+        "_id": "b197f0b8-b37a-4dbc-95d3-d44007cbad9d",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTOR_DELETED",
+        "entity": "Doctor",
+        "entityId": "TEST-CSV-0007",
+        "oldValue": "TEST-CSV-0007",
+        "newValue": "",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-17T15:15:32Z"
+      },
+      {
+        "_id": "f1098b42-630a-4e1a-a196-dffef5d05db5",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTOR_DELETED",
+        "entity": "Doctor",
+        "entityId": "TEST-CSV-0008",
+        "oldValue": "TEST-CSV-0008",
+        "newValue": "",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-17T15:15:32Z"
+      },
+      {
+        "_id": "360fa3de-cadf-4ff3-b9e5-78acd46e2026",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTOR_DELETED",
+        "entity": "Doctor",
+        "entityId": "TEST-CSV-0009",
+        "oldValue": "TEST-CSV-0009",
+        "newValue": "",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-17T15:15:32Z"
+      },
+      {
+        "_id": "f4ef57ff-885b-499f-a748-2010b4ed9806",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTOR_DELETED",
+        "entity": "Doctor",
+        "entityId": "TEST-CSV-0010",
+        "oldValue": "TEST-CSV-0010",
+        "newValue": "",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-17T15:15:32Z"
+      },
+      {
+        "_id": "f2f7135c-4b18-4580-a340-78e02068cb0f",
+        "userId": "system",
+        "username": "admin",
+        "action": "DOCTOR_DELETED",
+        "entity": "Doctor",
+        "entityId": "DOC-TWICE-1",
+        "oldValue": "DOC-TWICE-1",
+        "newValue": "",
+        "terminalName": "Python Desktop Client",
+        "timestamp": "2026-11-17T15:15:32Z"
       }
     ],
     "suppliers": [
@@ -6390,8 +7050,8 @@
     ],
     "doctors": [
       {
-        "_id": "683d49c6-d389-475e-8ba7-5afed3ad4563",
-        "id": "683d49c6-d389-475e-8ba7-5afed3ad4563",
+        "_id": "2e3d30c1-c127-4484-b94c-d421bf493926",
+        "id": "2e3d30c1-c127-4484-b94c-d421bf493926",
         "doctorId": "DOC-0001",
         "firstName": "Aarav",
         "middleName": "Rajesh",
@@ -6437,12 +7097,12 @@
         "videoFee": 400.0,
         "notes": "Imported from sample_doctors.json (DEMO)",
         "status": "ACTIVE",
-        "createdAt": "2026-11-16T16:25:55Z",
-        "updatedAt": "2026-11-16T16:25:55Z"
+        "createdAt": "2026-11-17T15:14:58Z",
+        "updatedAt": "2026-11-17T15:14:58Z"
       },
       {
-        "_id": "d32d835f-e6ad-433e-9e52-fdb2bb1a5ef1",
-        "id": "d32d835f-e6ad-433e-9e52-fdb2bb1a5ef1",
+        "_id": "90d9d9e7-50f0-4153-82e7-6e952f6b81de",
+        "id": "90d9d9e7-50f0-4153-82e7-6e952f6b81de",
         "doctorId": "DOC-0002",
         "firstName": "Priya",
         "middleName": "Suresh",
@@ -6488,12 +7148,12 @@
         "videoFee": 800.0,
         "notes": "Imported from sample_doctors.json (DEMO)",
         "status": "ACTIVE",
-        "createdAt": "2026-11-16T16:25:55Z",
-        "updatedAt": "2026-11-16T16:25:55Z"
+        "createdAt": "2026-11-17T15:14:58Z",
+        "updatedAt": "2026-11-17T15:14:58Z"
       },
       {
-        "_id": "4f57373d-a202-40c8-95ec-dac8b97d527c",
-        "id": "4f57373d-a202-40c8-95ec-dac8b97d527c",
+        "_id": "3f7a5e09-9269-4c94-8d7f-267d76fa2895",
+        "id": "3f7a5e09-9269-4c94-8d7f-267d76fa2895",
         "doctorId": "DOC-0003",
         "firstName": "Rohan",
         "middleName": "Anant",
@@ -6539,12 +7199,12 @@
         "videoFee": 500.0,
         "notes": "Imported from sample_doctors.json (DEMO)",
         "status": "ACTIVE",
-        "createdAt": "2026-11-16T16:25:55Z",
-        "updatedAt": "2026-11-16T16:25:55Z"
+        "createdAt": "2026-11-17T15:14:58Z",
+        "updatedAt": "2026-11-17T15:14:58Z"
       },
       {
-        "_id": "4ce9c4a7-99fd-4207-b08e-9b2d9018b02c",
-        "id": "4ce9c4a7-99fd-4207-b08e-9b2d9018b02c",
+        "_id": "7841f84b-9a8f-4712-a966-31e5bb856121",
+        "id": "7841f84b-9a8f-4712-a966-31e5bb856121",
         "doctorId": "DOC-0004",
         "firstName": "Ananya",
         "middleName": "Milind",
@@ -6590,12 +7250,12 @@
         "videoFee": 750.0,
         "notes": "Imported from sample_doctors.json (DEMO)",
         "status": "ACTIVE",
-        "createdAt": "2026-11-16T16:25:55Z",
-        "updatedAt": "2026-11-16T16:25:55Z"
+        "createdAt": "2026-11-17T15:14:58Z",
+        "updatedAt": "2026-11-17T15:14:58Z"
       },
       {
-        "_id": "c0d66f70-be37-489f-9a36-8242b508a74b",
-        "id": "c0d66f70-be37-489f-9a36-8242b508a74b",
+        "_id": "0a55936a-4647-46c8-b0e8-c8e0ae39aa6a",
+        "id": "0a55936a-4647-46c8-b0e8-c8e0ae39aa6a",
         "doctorId": "DOC-0005",
         "firstName": "Vikram",
         "middleName": "Dattatray",
@@ -6641,12 +7301,12 @@
         "videoFee": 600.0,
         "notes": "Imported from sample_doctors.json (DEMO)",
         "status": "ACTIVE",
-        "createdAt": "2026-11-16T16:25:55Z",
-        "updatedAt": "2026-11-16T16:25:55Z"
+        "createdAt": "2026-11-17T15:14:58Z",
+        "updatedAt": "2026-11-17T15:14:58Z"
       },
       {
-        "_id": "00a40131-7e28-487a-bff1-ca49a109588d",
-        "id": "00a40131-7e28-487a-bff1-ca49a109588d",
+        "_id": "5987c346-7010-4553-9cf8-96e6f37e5903",
+        "id": "5987c346-7010-4553-9cf8-96e6f37e5903",
         "doctorId": "DOC-0006",
         "firstName": "Sneha",
         "middleName": "Prakash",
@@ -6692,12 +7352,12 @@
         "videoFee": 400.0,
         "notes": "Imported from sample_doctors.json (DEMO)",
         "status": "ACTIVE",
-        "createdAt": "2026-11-16T16:25:55Z",
-        "updatedAt": "2026-11-16T16:25:55Z"
+        "createdAt": "2026-11-17T15:14:58Z",
+        "updatedAt": "2026-11-17T15:14:58Z"
       },
       {
-        "_id": "cc6e2728-eef6-4282-bd92-765c9a77f116",
-        "id": "cc6e2728-eef6-4282-bd92-765c9a77f116",
+        "_id": "422328f3-4a43-44aa-999d-68526fa0c6ba",
+        "id": "422328f3-4a43-44aa-999d-68526fa0c6ba",
         "doctorId": "DOC-0007",
         "firstName": "Meera",
         "middleName": "Vinayak",
@@ -6743,12 +7403,12 @@
         "videoFee": 550.0,
         "notes": "Imported from sample_doctors.json (DEMO)",
         "status": "ACTIVE",
-        "createdAt": "2026-11-16T16:25:55Z",
-        "updatedAt": "2026-11-16T16:25:55Z"
+        "createdAt": "2026-11-17T15:14:58Z",
+        "updatedAt": "2026-11-17T15:14:58Z"
       },
       {
-        "_id": "ba813821-d2cf-4468-a9f6-4e96e1d88c0d",
-        "id": "ba813821-d2cf-4468-a9f6-4e96e1d88c0d",
+        "_id": "267a3c9b-250d-4959-b305-c6fc3054d91d",
+        "id": "267a3c9b-250d-4959-b305-c6fc3054d91d",
         "doctorId": "DOC-0008",
         "firstName": "Aditya",
         "middleName": "Ashok",
@@ -6794,12 +7454,12 @@
         "videoFee": 300.0,
         "notes": "Imported from sample_doctors.json (DEMO)",
         "status": "ACTIVE",
-        "createdAt": "2026-11-16T16:25:55Z",
-        "updatedAt": "2026-11-16T16:25:55Z"
+        "createdAt": "2026-11-17T15:14:58Z",
+        "updatedAt": "2026-11-17T15:14:58Z"
       },
       {
-        "_id": "c2fdd488-5d00-4f5b-8328-930c1b42d413",
-        "id": "c2fdd488-5d00-4f5b-8328-930c1b42d413",
+        "_id": "134dece0-5b6a-4bef-a592-e7560525a869",
+        "id": "134dece0-5b6a-4bef-a592-e7560525a869",
         "doctorId": "DOC-0009",
         "firstName": "Pooja",
         "middleName": "Ramesh",
@@ -6845,12 +7505,12 @@
         "videoFee": 350.0,
         "notes": "Imported from sample_doctors.json (DEMO)",
         "status": "ACTIVE",
-        "createdAt": "2026-11-16T16:25:55Z",
-        "updatedAt": "2026-11-16T16:25:55Z"
+        "createdAt": "2026-11-17T15:14:58Z",
+        "updatedAt": "2026-11-17T15:14:58Z"
       },
       {
-        "_id": "171b8d88-411a-4930-b249-4f47296a2f94",
-        "id": "171b8d88-411a-4930-b249-4f47296a2f94",
+        "_id": "2cb1b306-8ee1-491d-8fa8-cf846aea2106",
+        "id": "2cb1b306-8ee1-491d-8fa8-cf846aea2106",
         "doctorId": "DOC-0010",
         "firstName": "Nikhil",
         "middleName": "Dilip",
@@ -6896,8 +7556,8 @@
         "videoFee": 450.0,
         "notes": "Imported from sample_doctors.json (DEMO)",
         "status": "ACTIVE",
-        "createdAt": "2026-11-16T16:25:55Z",
-        "updatedAt": "2026-11-16T16:25:55Z"
+        "createdAt": "2026-11-17T15:14:58Z",
+        "updatedAt": "2026-11-17T15:14:58Z"
       }
     ],
     "purchases": [
@@ -8455,7 +9115,7 @@
     ],
     "doctor_qualifications": [
       {
-        "id": "1e33710b-da52-48b4-9666-bef90dbd3130",
+        "id": "f6d07dea-4611-419a-891e-e91ddce049be",
         "doctor_id": "DOC-0001",
         "degree": "MBBS",
         "institution": "Government / Recognized Medical College",
@@ -8463,7 +9123,7 @@
         "remarks": "Sample Record"
       },
       {
-        "id": "221ebe20-ad2b-4468-8bd9-3d5c640dea06",
+        "id": "465e1e62-a2d8-46de-9a18-30190798e194",
         "doctor_id": "DOC-0001",
         "degree": "MD (Internal Medicine)",
         "institution": "Government / Recognized Medical College",
@@ -8471,7 +9131,7 @@
         "remarks": "Sample Record"
       },
       {
-        "id": "e53f8e88-029b-41c6-a6c2-dff2d9f5bbbe",
+        "id": "015c00a9-d9fe-4781-aa55-d64ccfc31acf",
         "doctor_id": "DOC-0002",
         "degree": "MBBS",
         "institution": "Government / Recognized Medical College",
@@ -8479,7 +9139,7 @@
         "remarks": "Sample Record"
       },
       {
-        "id": "dfcc6215-cba2-4b61-9058-cb3f1d7979fd",
+        "id": "9aa57993-0642-4c02-805e-14b81a535cf6",
         "doctor_id": "DOC-0002",
         "degree": "MD (General Medicine)",
         "institution": "Government / Recognized Medical College",
@@ -8487,7 +9147,7 @@
         "remarks": "Sample Record"
       },
       {
-        "id": "e11d9e4a-28f0-4f56-8a8f-130f695aaa29",
+        "id": "a801228d-f9aa-419c-860d-50c53d7680b0",
         "doctor_id": "DOC-0002",
         "degree": "DM (Cardiology)",
         "institution": "Government / Recognized Medical College",
@@ -8495,7 +9155,7 @@
         "remarks": "Sample Record"
       },
       {
-        "id": "d4a5cd3e-2f0b-41cd-a1fc-1712b41904d9",
+        "id": "89e78d04-442f-40e4-b94a-8bc66bac30be",
         "doctor_id": "DOC-0003",
         "degree": "MBBS",
         "institution": "Government / Recognized Medical College",
@@ -8503,7 +9163,7 @@
         "remarks": "Sample Record"
       },
       {
-        "id": "a4d8bfd2-bc43-48dd-a170-d01271e71a13",
+        "id": "57e1fe19-5c2c-40af-8af4-91c12655cd02",
         "doctor_id": "DOC-0003",
         "degree": "MD (Dermatology, Venereology & Leprosy)",
         "institution": "Government / Recognized Medical College",
@@ -8511,7 +9171,7 @@
         "remarks": "Sample Record"
       },
       {
-        "id": "a949de3a-e63c-462c-9245-7762a02fcf5e",
+        "id": "43a9600b-c7f4-4f52-9614-64aec34055a8",
         "doctor_id": "DOC-0003",
         "degree": "FAM (Aesthetics)",
         "institution": "Government / Recognized Medical College",
@@ -8519,7 +9179,7 @@
         "remarks": "Sample Record"
       },
       {
-        "id": "f073ae9c-24fc-46d2-a510-b8d15bf04593",
+        "id": "fe3e8615-39f5-475a-aefa-3a5011e6df44",
         "doctor_id": "DOC-0004",
         "degree": "MBBS",
         "institution": "Government / Recognized Medical College",
@@ -8527,7 +9187,7 @@
         "remarks": "Sample Record"
       },
       {
-        "id": "2a71c824-ec47-427e-be41-967330a53045",
+        "id": "c79a788c-2acd-4ddd-a9fd-04c68db6f19c",
         "doctor_id": "DOC-0004",
         "degree": "MD (Medicine)",
         "institution": "Government / Recognized Medical College",
@@ -8535,7 +9195,7 @@
         "remarks": "Sample Record"
       },
       {
-        "id": "fae13315-1e56-47be-a3ec-3fd0a9fea84a",
+        "id": "104b4a3f-d0e0-4d6b-847a-2f19c1fe8bac",
         "doctor_id": "DOC-0004",
         "degree": "DM (Neurology)",
         "institution": "Government / Recognized Medical College",
@@ -8543,7 +9203,7 @@
         "remarks": "Sample Record"
       },
       {
-        "id": "9c682e44-646c-4d1e-b111-29f7e68f45b2",
+        "id": "0e115089-85ea-4029-9ae8-b98a8bdfde9a",
         "doctor_id": "DOC-0005",
         "degree": "MBBS",
         "institution": "Government / Recognized Medical College",
@@ -8551,7 +9211,7 @@
         "remarks": "Sample Record"
       },
       {
-        "id": "40f44d8e-7799-441b-903a-5b1235393aff",
+        "id": "3fbc78fa-015c-423f-8a5b-9aa95e974477",
         "doctor_id": "DOC-0005",
         "degree": "MS (Orthopaedics)",
         "institution": "Government / Recognized Medical College",
@@ -8559,7 +9219,7 @@
         "remarks": "Sample Record"
       },
       {
-        "id": "415ffc0a-9d9a-440b-bc4d-9c887046d80a",
+        "id": "215dab5f-b963-47e3-ac4b-50d331f12de9",
         "doctor_id": "DOC-0005",
         "degree": "DNB (Ortho)",
         "institution": "Government / Recognized Medical College",
@@ -8567,7 +9227,7 @@
         "remarks": "Sample Record"
       },
       {
-        "id": "14d84322-2397-45e0-bd9a-8ff0f1919a54",
+        "id": "4cad9dc1-5ad9-4e5f-9f16-b9e2a5939193",
         "doctor_id": "DOC-0005",
         "degree": "FJR (Joint Replacement)",
         "institution": "Government / Recognized Medical College",
@@ -8575,7 +9235,7 @@
         "remarks": "Sample Record"
       },
       {
-        "id": "bd9044cf-7f07-4b18-a599-b6c7a9f0284d",
+        "id": "f9bebd60-9b30-4830-8e6d-579abb78c18b",
         "doctor_id": "DOC-0006",
         "degree": "MBBS",
         "institution": "Government / Recognized Medical College",
@@ -8583,7 +9243,7 @@
         "remarks": "Sample Record"
       },
       {
-        "id": "d4880c97-d971-43e4-a2b3-77100aa8c43b",
+        "id": "03311906-0276-4757-b59a-3337392473f3",
         "doctor_id": "DOC-0006",
         "degree": "MD (Paediatrics)",
         "institution": "Government / Recognized Medical College",
@@ -8591,7 +9251,7 @@
         "remarks": "Sample Record"
       },
       {
-        "id": "18e477f2-f6d8-410e-8a60-dfcab6fcc258",
+        "id": "31e8772d-f092-489d-b1e0-175ea22cea3c",
         "doctor_id": "DOC-0006",
         "degree": "FIAP (Neonatology)",
         "institution": "Government / Recognized Medical College",
@@ -8599,7 +9259,7 @@
         "remarks": "Sample Record"
       },
       {
-        "id": "838aea1c-5646-4104-980b-4ee54cc64811",
+        "id": "66aa9490-0f42-46e3-8079-26cb29491249",
         "doctor_id": "DOC-0007",
         "degree": "MBBS",
         "institution": "Government / Recognized Medical College",
@@ -8607,7 +9267,7 @@
         "remarks": "Sample Record"
       },
       {
-        "id": "ef6f5988-f154-45ee-a4cc-d290ccaa14a5",
+        "id": "3b75c950-bcf5-476b-bafb-ded289751414",
         "doctor_id": "DOC-0007",
         "degree": "MS (Obstetrics & Gynaecology)",
         "institution": "Government / Recognized Medical College",
@@ -8615,7 +9275,7 @@
         "remarks": "Sample Record"
       },
       {
-        "id": "40ec6d98-00e1-4a24-a4c2-54b27575dc38",
+        "id": "a6aea2a1-f322-41c6-ae58-08c2b7129853",
         "doctor_id": "DOC-0007",
         "degree": "DGO",
         "institution": "Government / Recognized Medical College",
@@ -8623,7 +9283,7 @@
         "remarks": "Sample Record"
       },
       {
-        "id": "42a6c641-1dac-4be1-96eb-56edda17dc40",
+        "id": "f6e284de-7dd4-414d-ae7a-f21aea68b7c3",
         "doctor_id": "DOC-0007",
         "degree": "FICOG",
         "institution": "Government / Recognized Medical College",
@@ -8631,7 +9291,7 @@
         "remarks": "Sample Record"
       },
       {
-        "id": "1a65ddad-65bb-4488-803b-e9c3420c4850",
+        "id": "40e1e2ad-85dc-4000-9894-80612086f507",
         "doctor_id": "DOC-0008",
         "degree": "BDS",
         "institution": "Government / Recognized Medical College",
@@ -8639,7 +9299,7 @@
         "remarks": "Sample Record"
       },
       {
-        "id": "5e1d849c-c5f6-4786-9113-cb54c5da0a2a",
+        "id": "2fd51aaa-f461-4839-a4cb-7a6bcdb2d381",
         "doctor_id": "DOC-0008",
         "degree": "MDS (Conservative Dentistry & Endodontics)",
         "institution": "Government / Recognized Medical College",
@@ -8647,7 +9307,7 @@
         "remarks": "Sample Record"
       },
       {
-        "id": "286fcf20-bfc7-4a8c-bb9f-2b2f1ca8ddba",
+        "id": "13cb29aa-5150-4dc9-b749-6958057cf011",
         "doctor_id": "DOC-0009",
         "degree": "MBBS",
         "institution": "Government / Recognized Medical College",
@@ -8655,7 +9315,7 @@
         "remarks": "Sample Record"
       },
       {
-        "id": "6973ddea-660b-43e7-a8a3-11fbbb013f46",
+        "id": "04a4c180-e688-4255-bf06-c640eb04bdf0",
         "doctor_id": "DOC-0009",
         "degree": "MS (Ophthalmology)",
         "institution": "Government / Recognized Medical College",
@@ -8663,7 +9323,7 @@
         "remarks": "Sample Record"
       },
       {
-        "id": "596176af-e77c-4c55-b622-cfd02ee14d0e",
+        "id": "6eefdacd-4ddb-4211-ae49-d08f245fe12a",
         "doctor_id": "DOC-0009",
         "degree": "FICO (UK)",
         "institution": "Government / Recognized Medical College",
@@ -8671,7 +9331,7 @@
         "remarks": "Sample Record"
       },
       {
-        "id": "e643a458-a068-4931-b0a5-e0235fba7efa",
+        "id": "1f03b95e-16de-4b78-bae8-818af883b159",
         "doctor_id": "DOC-0010",
         "degree": "MBBS",
         "institution": "Government / Recognized Medical College",
@@ -8679,7 +9339,7 @@
         "remarks": "Sample Record"
       },
       {
-        "id": "c057dfd9-8a02-4ac5-b884-c842df42d5e0",
+        "id": "1b494b3e-de3a-43bc-a666-e44d2bdc414f",
         "doctor_id": "DOC-0010",
         "degree": "MS (ENT / Otorhinolaryngology)",
         "institution": "Government / Recognized Medical College",
@@ -8687,7 +9347,7 @@
         "remarks": "Sample Record"
       },
       {
-        "id": "30c36b79-64b5-48ce-9ed8-b17d53f7fc40",
+        "id": "82e294d2-2d59-402d-980c-595ca4062e97",
         "doctor_id": "DOC-0010",
         "degree": "DORL",
         "institution": "Government / Recognized Medical College",
@@ -8697,70 +9357,70 @@
     ],
     "doctor_specializations": [
       {
-        "id": "dcff4a1c-4d51-4920-987e-4e61386588ba",
+        "id": "aa3fc365-55ea-4f4b-905a-f92dfbac1532",
         "doctor_id": "DOC-0001",
         "specialization": "General Physician",
         "subSpecialization": "Metabolic & Lifestyle Diseases",
         "isPrimary": true
       },
       {
-        "id": "378d4fee-817d-4ca4-bb21-ba77e327da68",
+        "id": "ce4748f2-b063-460a-aab6-87fffc26a7fa",
         "doctor_id": "DOC-0002",
         "specialization": "Cardiologist",
         "subSpecialization": "Interventional Cardiology",
         "isPrimary": true
       },
       {
-        "id": "fbdf9c74-a903-4140-9b73-aa569272ee13",
+        "id": "68646574-7b5f-4587-b16c-336d59aa3a1a",
         "doctor_id": "DOC-0003",
         "specialization": "Dermatologist",
         "subSpecialization": "Trichology & Laser Cosmetology",
         "isPrimary": true
       },
       {
-        "id": "6ff22a21-ef18-428e-9e9c-fa03922e883a",
+        "id": "7e2b60b7-9696-4dad-9d96-961c9974cd39",
         "doctor_id": "DOC-0004",
         "specialization": "Neurologist",
         "subSpecialization": "Stroke & Epilepsy Specialist",
         "isPrimary": true
       },
       {
-        "id": "e6b10df0-702f-41df-911d-b6e0f97719c1",
+        "id": "ea57117e-50e3-4dae-b515-d3ea354ed337",
         "doctor_id": "DOC-0005",
         "specialization": "Orthopedic Surgeon",
         "subSpecialization": "Joint Replacement & Arthroscopy",
         "isPrimary": true
       },
       {
-        "id": "1593cb1d-954d-404a-94f7-3471a105670f",
+        "id": "ce70354a-0d53-4638-a00b-dd05567cfd70",
         "doctor_id": "DOC-0006",
         "specialization": "Pediatrician",
         "subSpecialization": "Neonatal & Child Development",
         "isPrimary": true
       },
       {
-        "id": "e2ff4116-9f07-4019-97ca-55e4d39ccc1d",
+        "id": "b5d9b7d2-3394-4555-843f-dc4c1246ee7c",
         "doctor_id": "DOC-0007",
         "specialization": "Gynecologist",
         "subSpecialization": "High-Risk Pregnancy & Laparoscopy",
         "isPrimary": true
       },
       {
-        "id": "e2ff3381-46ea-4996-9824-8bf00e75560c",
+        "id": "b7a28398-c790-426e-8086-7dd1393687e0",
         "doctor_id": "DOC-0008",
         "specialization": "Dentist",
         "subSpecialization": "Root Canal & Implant Specialist",
         "isPrimary": true
       },
       {
-        "id": "f7526819-9a95-431f-b7d2-51dcec3ac594",
+        "id": "d97840a0-9a1f-4d13-97d2-92fe77b35a5a",
         "doctor_id": "DOC-0009",
         "specialization": "Ophthalmologist",
         "subSpecialization": "Cataract & Refractive Surgeon",
         "isPrimary": true
       },
       {
-        "id": "5f71f636-c731-494a-af53-55574b94eb3a",
+        "id": "8612ff92-bbf6-4a90-9b57-8a999d68905b",
         "doctor_id": "DOC-0010",
         "specialization": "ENT Specialist",
         "subSpecialization": "Endoscopic Sinus Surgery & Otology",
@@ -8769,7 +9429,7 @@
     ],
     "doctor_schedules": [
       {
-        "id": "c302b4b2-518a-4f06-bc7b-472d498facdf",
+        "id": "7d59ebfc-a1b1-40b9-9d43-b9510572fceb",
         "doctor_id": "DOC-0001",
         "day": "Monday",
         "enabled": true,
@@ -8782,7 +9442,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "84b20359-e360-4d4d-b06b-cc1dbb123747",
+        "id": "8e2e7c75-9e6b-4aab-8b95-9384180a5318",
         "doctor_id": "DOC-0001",
         "day": "Tuesday",
         "enabled": true,
@@ -8795,7 +9455,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "1c58dd0b-666a-4f53-a86e-73c3d73b40ae",
+        "id": "9a20bdcf-87a5-47f5-a1a3-8a7aa094934e",
         "doctor_id": "DOC-0001",
         "day": "Wednesday",
         "enabled": true,
@@ -8808,7 +9468,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "38aac442-bf93-4462-a601-caadf4c69767",
+        "id": "86d56485-5bc8-4e49-92c2-dad4ea5b1733",
         "doctor_id": "DOC-0001",
         "day": "Thursday",
         "enabled": true,
@@ -8821,7 +9481,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "4aff9062-d589-449a-b150-0925e6310654",
+        "id": "8672bc22-8490-4571-8719-28307835136e",
         "doctor_id": "DOC-0001",
         "day": "Friday",
         "enabled": true,
@@ -8834,7 +9494,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "bf5f2a39-2ff2-4b1f-bf2a-372af03ce44e",
+        "id": "9d7c2f9c-cd3a-48ca-94da-ad1f259cc023",
         "doctor_id": "DOC-0001",
         "day": "Saturday",
         "enabled": true,
@@ -8847,7 +9507,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "12608dd2-4d2b-4df2-b3a9-1db550f34bd0",
+        "id": "6aede330-af64-4f6a-b36d-8faed5df792d",
         "doctor_id": "DOC-0001",
         "day": "Sunday",
         "enabled": false,
@@ -8860,7 +9520,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "72c5f581-f4ec-4e4a-adb4-ee398e241aa0",
+        "id": "56478df0-b3e8-4454-b9b4-671aa47be5d8",
         "doctor_id": "DOC-0002",
         "day": "Monday",
         "enabled": true,
@@ -8873,7 +9533,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "67191377-1480-4d5b-be6a-40bcb42791cd",
+        "id": "f3fda182-3639-4a7c-a7bd-4f116148846f",
         "doctor_id": "DOC-0002",
         "day": "Tuesday",
         "enabled": true,
@@ -8886,7 +9546,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "f1a9dc72-cf6b-4d4b-994a-f5d6ae9a7bb8",
+        "id": "21ce4ab2-cd16-4dbd-b4ae-b064048448b9",
         "doctor_id": "DOC-0002",
         "day": "Wednesday",
         "enabled": true,
@@ -8899,7 +9559,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "cbc15134-0e75-4397-a02c-6de33043d1cf",
+        "id": "9d20e06e-3945-469d-b6c0-8602c1b73d14",
         "doctor_id": "DOC-0002",
         "day": "Thursday",
         "enabled": true,
@@ -8912,7 +9572,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "266d821c-b21e-4463-8fb0-ff06c5061656",
+        "id": "66e3468a-dea3-407f-a5bf-b4ad8acaf1d6",
         "doctor_id": "DOC-0002",
         "day": "Friday",
         "enabled": true,
@@ -8925,7 +9585,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "c66779f5-5d36-4df6-ac27-691f185d6a7b",
+        "id": "92f9c08c-e764-4b91-b8f9-d691b970ae16",
         "doctor_id": "DOC-0002",
         "day": "Saturday",
         "enabled": false,
@@ -8938,7 +9598,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "26082e26-c34a-46cf-8ddf-cdb237c8ff7d",
+        "id": "18f726fb-f19e-44b6-a7bc-036c53fb6227",
         "doctor_id": "DOC-0002",
         "day": "Sunday",
         "enabled": false,
@@ -8951,7 +9611,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "30e93e37-21e4-438a-a626-bf6127b79a00",
+        "id": "3090ea77-be98-46f4-8cc1-ba36fd46b155",
         "doctor_id": "DOC-0003",
         "day": "Monday",
         "enabled": true,
@@ -8964,7 +9624,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "4477bd8a-0967-46ca-91b4-095838710279",
+        "id": "d0548f85-f04b-47fc-b2ff-84583509e8a2",
         "doctor_id": "DOC-0003",
         "day": "Tuesday",
         "enabled": false,
@@ -8977,7 +9637,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "7f6f5736-397a-47f7-a8ef-d4c38685a900",
+        "id": "e8d4a246-2d56-4879-b667-47e4ac2d8acf",
         "doctor_id": "DOC-0003",
         "day": "Wednesday",
         "enabled": true,
@@ -8990,7 +9650,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "e2220512-2ca0-4bb2-be43-e4795e79df4a",
+        "id": "8eec6f03-b4d8-487c-8223-d6eb6e31dfe6",
         "doctor_id": "DOC-0003",
         "day": "Thursday",
         "enabled": false,
@@ -9003,7 +9663,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "02132a48-7697-4124-825d-bb9d73a51757",
+        "id": "a7f650c8-1f8d-4cea-b71a-f648d7b3f877",
         "doctor_id": "DOC-0003",
         "day": "Friday",
         "enabled": true,
@@ -9016,7 +9676,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "1fbc2f16-fd0b-45b5-903f-b5c242aaa372",
+        "id": "f71f0473-7e81-422c-bd71-400d4934ebdb",
         "doctor_id": "DOC-0003",
         "day": "Saturday",
         "enabled": true,
@@ -9029,7 +9689,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "1c2552a2-c4f1-45fc-b8ae-7319dfa7e0c0",
+        "id": "79f2c5f4-8614-42f8-8e86-6baf2ddf6cb4",
         "doctor_id": "DOC-0003",
         "day": "Sunday",
         "enabled": false,
@@ -9042,7 +9702,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "9973aca3-c566-4df2-bf0f-a5cae05bbde1",
+        "id": "a6293b84-bf41-4562-9a95-ceccd8308762",
         "doctor_id": "DOC-0004",
         "day": "Monday",
         "enabled": true,
@@ -9055,7 +9715,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "c206f539-6640-4def-aa99-bb4825a6a228",
+        "id": "6bc36b16-55a3-4208-8a65-f52c0d1de78d",
         "doctor_id": "DOC-0004",
         "day": "Tuesday",
         "enabled": true,
@@ -9068,7 +9728,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "ac532973-06d9-41df-8f01-b0f6398b5e17",
+        "id": "73ed1080-f23b-4cc1-a097-f5f5941836d2",
         "doctor_id": "DOC-0004",
         "day": "Wednesday",
         "enabled": false,
@@ -9081,7 +9741,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "c9086bc8-9d08-43e9-b25b-4c2d79ddfd5d",
+        "id": "1007fbd2-69f7-4d02-9a2a-0a21ad56a565",
         "doctor_id": "DOC-0004",
         "day": "Thursday",
         "enabled": true,
@@ -9094,7 +9754,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "8fb29545-6b67-46f1-a879-60683790154b",
+        "id": "ad22ac63-8f33-4e35-ba6c-3401663927bd",
         "doctor_id": "DOC-0004",
         "day": "Friday",
         "enabled": true,
@@ -9107,7 +9767,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "22755f67-1be3-4566-90aa-3ccdf5f5e169",
+        "id": "d24c2635-225c-447b-b657-30c4057607d9",
         "doctor_id": "DOC-0004",
         "day": "Saturday",
         "enabled": true,
@@ -9120,7 +9780,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "9e492f6f-68ca-4ae6-baff-abcfbfaddf7d",
+        "id": "4275609d-b4af-4017-8196-c2f094e296c5",
         "doctor_id": "DOC-0004",
         "day": "Sunday",
         "enabled": false,
@@ -9133,7 +9793,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "0c450eb1-7aeb-417d-88d7-258fe8a117df",
+        "id": "4cf9f98f-37e1-42c6-b2a3-85679c5ee785",
         "doctor_id": "DOC-0005",
         "day": "Monday",
         "enabled": true,
@@ -9146,7 +9806,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "32780f00-f69b-40b5-a872-01e9fb0fc821",
+        "id": "a1389290-90de-48a5-8710-27563405e8d3",
         "doctor_id": "DOC-0005",
         "day": "Tuesday",
         "enabled": true,
@@ -9159,7 +9819,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "3a9bbe89-c7ba-46a9-96c1-5e6b48cfcd47",
+        "id": "ed03fe13-f07c-434a-bbe7-109af610acb1",
         "doctor_id": "DOC-0005",
         "day": "Wednesday",
         "enabled": true,
@@ -9172,7 +9832,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "4a2d73c0-ca0d-41e2-a8ae-86601fe19ec6",
+        "id": "cff24371-3813-407c-9a4b-f7aaf3f2132e",
         "doctor_id": "DOC-0005",
         "day": "Thursday",
         "enabled": true,
@@ -9185,7 +9845,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "2289e1fa-f8cc-4de1-ad98-e7c395f8ed23",
+        "id": "739318b6-f8bb-4d84-a85f-0fa85fb4d735",
         "doctor_id": "DOC-0005",
         "day": "Friday",
         "enabled": true,
@@ -9198,7 +9858,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "0eac1f34-4762-48d2-85a4-f2b401ff3840",
+        "id": "227c5d71-6ef5-402c-8bb2-ad84be953d8d",
         "doctor_id": "DOC-0005",
         "day": "Saturday",
         "enabled": false,
@@ -9211,7 +9871,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "4a677852-da13-4d65-87d6-373e59d41ef9",
+        "id": "1270e12a-064b-44f2-8eda-84e169efb7ed",
         "doctor_id": "DOC-0005",
         "day": "Sunday",
         "enabled": false,
@@ -9224,7 +9884,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "ba4a99cc-edfe-4495-ac89-6a65a98d706d",
+        "id": "a41f3593-5359-4e0e-bab7-da3f34227776",
         "doctor_id": "DOC-0006",
         "day": "Monday",
         "enabled": true,
@@ -9237,7 +9897,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "3315ac14-a12d-49ee-acf3-9172fd97718f",
+        "id": "35c5c643-4276-43ad-a0c3-41e74cd62254",
         "doctor_id": "DOC-0006",
         "day": "Tuesday",
         "enabled": true,
@@ -9250,7 +9910,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "92521417-8899-447f-994c-446bfd03a809",
+        "id": "cb268417-e8a3-4603-98cf-e98292979a60",
         "doctor_id": "DOC-0006",
         "day": "Wednesday",
         "enabled": true,
@@ -9263,7 +9923,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "1783b38e-b887-4ff4-8779-19d0a0bd29d4",
+        "id": "dfc3e9e9-0c77-474f-bdcc-85e991b15a4d",
         "doctor_id": "DOC-0006",
         "day": "Thursday",
         "enabled": true,
@@ -9276,7 +9936,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "b53dec82-b2a9-47cb-bc96-ac998c5f48dd",
+        "id": "301bf046-ee48-4b02-80ed-6caa7373879d",
         "doctor_id": "DOC-0006",
         "day": "Friday",
         "enabled": true,
@@ -9289,7 +9949,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "66a077cf-eb0b-4816-8d8f-0a01f5c9f81f",
+        "id": "d3b5f41f-e104-464f-87f4-f393025ea4d5",
         "doctor_id": "DOC-0006",
         "day": "Saturday",
         "enabled": true,
@@ -9302,7 +9962,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "0f04bdee-6603-44b0-a16d-a898eebdf792",
+        "id": "f6df9c78-a351-4f99-8a96-d615c58c7189",
         "doctor_id": "DOC-0006",
         "day": "Sunday",
         "enabled": false,
@@ -9315,7 +9975,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "1b46670f-b955-41cd-bb34-8031034acf27",
+        "id": "e51c36d3-1cab-4a8f-a59f-96e7be88aaec",
         "doctor_id": "DOC-0007",
         "day": "Monday",
         "enabled": true,
@@ -9328,7 +9988,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "c2cfe2ab-2f57-4e4e-a2df-65a55ef156b4",
+        "id": "d963f91b-8fa4-4f75-bd4a-ec4034d40b6e",
         "doctor_id": "DOC-0007",
         "day": "Tuesday",
         "enabled": true,
@@ -9341,7 +10001,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "1671de27-633b-4305-b75e-8da1ff32a11f",
+        "id": "7346f67d-5c65-41ae-b422-4a1f84d9f963",
         "doctor_id": "DOC-0007",
         "day": "Wednesday",
         "enabled": true,
@@ -9354,7 +10014,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "721d6149-1d46-4779-aada-c031b584ae09",
+        "id": "3e02f2ac-37e5-4992-84a9-da76b698ded6",
         "doctor_id": "DOC-0007",
         "day": "Thursday",
         "enabled": true,
@@ -9367,7 +10027,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "52a2b9b5-3f67-4732-a319-cc0813b02bd5",
+        "id": "583f3691-60c3-4b74-a607-8840a65f5ead",
         "doctor_id": "DOC-0007",
         "day": "Friday",
         "enabled": true,
@@ -9380,7 +10040,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "1601adc3-0618-40e5-8ff7-afd3f827ee89",
+        "id": "2f2c93ab-5ece-4b23-a572-7b2488559672",
         "doctor_id": "DOC-0007",
         "day": "Saturday",
         "enabled": true,
@@ -9393,7 +10053,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "e1d6fc61-764f-491f-9035-69849e49b8af",
+        "id": "ef2babeb-5115-496a-9426-96b5ecc20d36",
         "doctor_id": "DOC-0007",
         "day": "Sunday",
         "enabled": false,
@@ -9406,7 +10066,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "68530826-d5aa-4840-bada-23de72d8d0f6",
+        "id": "1654c45a-17d4-40f3-8b3f-6d610f128d33",
         "doctor_id": "DOC-0008",
         "day": "Monday",
         "enabled": true,
@@ -9419,7 +10079,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "703ac059-9dea-44bf-aece-91ca112d029e",
+        "id": "a5c63617-e0aa-4ccb-9686-ef3baf5c5af0",
         "doctor_id": "DOC-0008",
         "day": "Tuesday",
         "enabled": true,
@@ -9432,7 +10092,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "bcf98c5a-b7e8-4bf4-826b-c8f123d65c91",
+        "id": "d126a570-6629-4bc8-b047-67fb113aa464",
         "doctor_id": "DOC-0008",
         "day": "Wednesday",
         "enabled": false,
@@ -9445,7 +10105,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "d6f400c5-7b30-465a-8bb9-fa31a029f80f",
+        "id": "b4f1c1ee-bde8-4c97-a165-ea94201202b8",
         "doctor_id": "DOC-0008",
         "day": "Thursday",
         "enabled": true,
@@ -9458,7 +10118,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "acc5e44b-a443-4c46-87f2-a9ad29f42cf7",
+        "id": "cc2c267e-ab34-445b-b3a3-f092da4c0995",
         "doctor_id": "DOC-0008",
         "day": "Friday",
         "enabled": true,
@@ -9471,7 +10131,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "941b5c65-b2fb-4090-b440-388595b12c73",
+        "id": "bb57296e-25d6-4d41-abf4-a4594337e470",
         "doctor_id": "DOC-0008",
         "day": "Saturday",
         "enabled": true,
@@ -9484,7 +10144,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "c6bd710b-72a8-4359-a3df-58c3f2b932b3",
+        "id": "046aed01-2fee-4663-b7de-0c75d3d57a19",
         "doctor_id": "DOC-0008",
         "day": "Sunday",
         "enabled": false,
@@ -9497,7 +10157,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "607664be-ea4a-49fd-8e4a-fb7766b1588d",
+        "id": "13212ddb-423f-45f0-b651-ce89ee820bd6",
         "doctor_id": "DOC-0009",
         "day": "Monday",
         "enabled": true,
@@ -9510,7 +10170,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "36c0b977-3814-4e3d-93f5-16a80639938c",
+        "id": "482ba630-e07b-4069-b254-1ea5284b4dc2",
         "doctor_id": "DOC-0009",
         "day": "Tuesday",
         "enabled": true,
@@ -9523,7 +10183,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "1221899d-3efa-4f73-8da1-b0766f464879",
+        "id": "ef7a6119-39f4-4d4e-acde-8c1c317fd339",
         "doctor_id": "DOC-0009",
         "day": "Wednesday",
         "enabled": true,
@@ -9536,7 +10196,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "4cd543b7-0558-4cf0-9ca1-3e57f01fdcd3",
+        "id": "c8774075-c79f-45be-9391-e93f110e21c0",
         "doctor_id": "DOC-0009",
         "day": "Thursday",
         "enabled": true,
@@ -9549,7 +10209,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "7bfa7780-316c-4d08-9e13-4fedce85fc70",
+        "id": "41dc9d89-e585-4ffd-b339-a0354a6b408e",
         "doctor_id": "DOC-0009",
         "day": "Friday",
         "enabled": true,
@@ -9562,7 +10222,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "1c29a5a2-884b-4792-8075-1ff39b412134",
+        "id": "415d680e-ba56-400b-a886-4159a14bff59",
         "doctor_id": "DOC-0009",
         "day": "Saturday",
         "enabled": true,
@@ -9575,7 +10235,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "664f86c7-961e-467e-9875-f57e7351a440",
+        "id": "51efe85e-d32a-4a99-8f01-4b0c3031a2ae",
         "doctor_id": "DOC-0009",
         "day": "Sunday",
         "enabled": false,
@@ -9588,7 +10248,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "65da1707-1716-468d-b813-58669372e641",
+        "id": "750fb04f-9b82-46c0-a624-b7be71e531b8",
         "doctor_id": "DOC-0010",
         "day": "Monday",
         "enabled": true,
@@ -9601,7 +10261,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "7e163e2a-3fda-44d9-b3a3-e48303d1f82c",
+        "id": "9a83eef8-b055-46a9-a2d7-8703d0a4cfdd",
         "doctor_id": "DOC-0010",
         "day": "Tuesday",
         "enabled": true,
@@ -9614,7 +10274,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "a1532f53-1007-451e-bac8-8a94d42f1779",
+        "id": "33b2c4f7-2e36-4839-9995-0e2d4255bd13",
         "doctor_id": "DOC-0010",
         "day": "Wednesday",
         "enabled": true,
@@ -9627,7 +10287,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "b7bdfd14-5bf9-4638-a018-5cc26d4e3834",
+        "id": "7b88ec14-71b3-4123-b106-4565a2842731",
         "doctor_id": "DOC-0010",
         "day": "Thursday",
         "enabled": true,
@@ -9640,7 +10300,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "c135ab54-167e-4d4a-9d3e-24bf51a9daf7",
+        "id": "ba7dd07a-3a4c-4cf7-8077-dd7a38b6d5ba",
         "doctor_id": "DOC-0010",
         "day": "Friday",
         "enabled": true,
@@ -9653,7 +10313,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "64419275-2dd6-4468-9761-a696f5c92a2b",
+        "id": "081867ea-774f-4905-9238-56e8fa8d4dd6",
         "doctor_id": "DOC-0010",
         "day": "Saturday",
         "enabled": true,
@@ -9666,7 +10326,7 @@
         "maxCapacity": 30
       },
       {
-        "id": "e72a10a0-f5f4-4395-8aaa-f0b8d9b8e454",
+        "id": "bf7c759c-fdfb-4b4c-9074-c27c07a1500b",
         "doctor_id": "DOC-0010",
         "day": "Sunday",
         "enabled": false,
@@ -9681,7 +10341,7 @@
     ],
     "doctor_fees": [
       {
-        "id": "2be3b331-5729-4cbb-a337-873e4bc9e7f4",
+        "id": "35961038-dafe-4bf3-9523-24a0b8c57ded",
         "doctor_id": "DOC-0001",
         "generalFee": 500.0,
         "followUpFee": 300.0,
@@ -9693,7 +10353,7 @@
         "gstPercent": 0.0
       },
       {
-        "id": "c3d6a283-011a-400b-a0bb-7d8412a198bc",
+        "id": "365b19c1-f89d-4073-9ab4-7d0a4ea98a68",
         "doctor_id": "DOC-0002",
         "generalFee": 1000.0,
         "followUpFee": 600.0,
@@ -9705,7 +10365,7 @@
         "gstPercent": 0.0
       },
       {
-        "id": "a4e742d8-90ac-4354-9f55-d7c715e8dcc8",
+        "id": "44a82220-f695-4f9d-b1bd-3a16b26864aa",
         "doctor_id": "DOC-0003",
         "generalFee": 600.0,
         "followUpFee": 350.0,
@@ -9717,7 +10377,7 @@
         "gstPercent": 0.0
       },
       {
-        "id": "5bb098a3-3d97-45f5-b590-a2c90a69866b",
+        "id": "50f04d34-de92-4499-ad8d-100d3715a406",
         "doctor_id": "DOC-0004",
         "generalFee": 900.0,
         "followUpFee": 500.0,
@@ -9729,7 +10389,7 @@
         "gstPercent": 0.0
       },
       {
-        "id": "c9e55782-9d12-43a3-b13d-b34dbe4e4143",
+        "id": "36bfa454-cb21-45ab-a159-4d904edc30d1",
         "doctor_id": "DOC-0005",
         "generalFee": 800.0,
         "followUpFee": 400.0,
@@ -9741,7 +10401,7 @@
         "gstPercent": 0.0
       },
       {
-        "id": "61cb24e2-a13f-46ef-8361-6ca4a671218a",
+        "id": "3e15a9c2-ef1f-4794-b1d3-dd97709dad5f",
         "doctor_id": "DOC-0006",
         "generalFee": 500.0,
         "followUpFee": 300.0,
@@ -9753,7 +10413,7 @@
         "gstPercent": 0.0
       },
       {
-        "id": "5dacd6d1-e315-42af-824c-441d9053403f",
+        "id": "55fa7f0f-a9ce-4071-a818-9ed816cf17e4",
         "doctor_id": "DOC-0007",
         "generalFee": 700.0,
         "followUpFee": 400.0,
@@ -9765,7 +10425,7 @@
         "gstPercent": 0.0
       },
       {
-        "id": "b29fbe16-dd31-4b3d-a01e-fff577c6fbcc",
+        "id": "e0e2bb9d-a17d-4848-a9fd-7b4ab6f6fe45",
         "doctor_id": "DOC-0008",
         "generalFee": 400.0,
         "followUpFee": 200.0,
@@ -9777,7 +10437,7 @@
         "gstPercent": 0.0
       },
       {
-        "id": "d5ad14e8-44b0-4b25-8579-c92835fe9acc",
+        "id": "62f4f50b-0696-4b20-a012-81c338c927c2",
         "doctor_id": "DOC-0009",
         "generalFee": 500.0,
         "followUpFee": 250.0,
@@ -9789,7 +10449,7 @@
         "gstPercent": 0.0
       },
       {
-        "id": "f150beb4-6faf-4ed9-b8c0-0e50682e498d",
+        "id": "ab818342-5696-4c2f-918b-86ec37d5c307",
         "doctor_id": "DOC-0010",
         "generalFee": 600.0,
         "followUpFee": 350.0,
@@ -9804,104 +10464,286 @@
     "doctor_documents": [],
     "doctor_accounts": [
       {
-        "id": "6afcc00c-e582-40bc-988a-58bba363f2ec",
+        "id": "41d86ef6-aa72-4317-b82e-0cccc50e0ce4",
         "doctor_id": "DOC-0001",
         "username": "dr.aarav.doc0001",
-        "passwordHash": "5469dbc3c2929c08a2bc782aacbf39d53378b33242bd029521533c15d939e688",
-        "salt": "a1579b9029bc5943cc80e5fc99ad7e7c",
+        "passwordHash": "6f67289cb81d81059b77b7bed034b58da955fa8f643d239c77d11b07352384bc",
+        "salt": "1387418a78e4a3b2aefb1e3c0ec6804e",
         "role": "Doctor",
         "accountStatus": "Active",
         "lastLogin": ""
       },
       {
-        "id": "64af16a9-e20e-451b-bc0f-e369a94b6b1f",
+        "id": "f9ca8e98-a2af-4e0d-ba16-c443127c9e8f",
         "doctor_id": "DOC-0002",
         "username": "dr.priya.doc0002",
-        "passwordHash": "3ca5f3389260d023a0c53a3b4b5f4ad396025a867cb1a62f1f9795acd6cf141b",
-        "salt": "0d7f23061d29bab965d4170e3dca6f47",
+        "passwordHash": "49a9d7bbc3164cf9ee2b08fdae8dc9f2aedd95ca9db14cc49214278bc6b2535d",
+        "salt": "836a1b8df7c0171cb9d54ddea019145d",
         "role": "Doctor",
         "accountStatus": "Active",
         "lastLogin": ""
       },
       {
-        "id": "360e1803-1e63-4512-9e54-2d90c088d416",
+        "id": "b6c04dc5-427d-4a18-8e9c-8631f2bc2f60",
         "doctor_id": "DOC-0003",
         "username": "dr.rohan.doc0003",
-        "passwordHash": "a7721729af5ccd1a59f2d4704c3ab787cf145861b0c3c39307b2f905295855cc",
-        "salt": "6ed77abd43c25b66236a2b7887980f74",
+        "passwordHash": "daf5ff2884d51744ef5163f700f505c089504d010c3aba67a070927911c9c656",
+        "salt": "5974606126ca37720521c0f6a97bc334",
         "role": "Doctor",
         "accountStatus": "Active",
         "lastLogin": ""
       },
       {
-        "id": "22d8ad1a-f0a5-44e2-986a-2ea97ac11ff8",
+        "id": "10a23028-fa54-47ba-8148-89be7fbfc5e5",
         "doctor_id": "DOC-0004",
         "username": "dr.ananya.doc0004",
-        "passwordHash": "99121040b70da262ad214c20e7a4ceca28394655c2a9d1f99233f67cb74f89de",
-        "salt": "eab14de835ef26b9633287996d95b45c",
+        "passwordHash": "a8701f44fbd4119fc38581536434873e2695209fc2bef0569a89a98fe9170901",
+        "salt": "6eacfe61588cbeb589f35db4318944c5",
         "role": "Doctor",
         "accountStatus": "Active",
         "lastLogin": ""
       },
       {
-        "id": "61634e4c-4c00-405e-96c1-1f5170a37dea",
+        "id": "a30aa0be-5d14-40f5-b231-fbd27d9bc361",
         "doctor_id": "DOC-0005",
         "username": "dr.vikram.doc0005",
-        "passwordHash": "d6b1ea026988a49ffdaccca93e524ac476106cbd6b726f0a140fbb06347621a1",
-        "salt": "7c0d80947b5af5f712b0af94d0a7c8ee",
+        "passwordHash": "5dd0de99409a97ffe9b6eef981c9e1fbd731501208e8efb381383a341acc9ac6",
+        "salt": "6b1e2ec9b76b1950fe1388d993e50c9c",
         "role": "Doctor",
         "accountStatus": "Active",
         "lastLogin": ""
       },
       {
-        "id": "8bff4fcc-c554-4d70-b7d4-228f7a259f0a",
+        "id": "f999196a-9317-43de-b841-f06d7bed94f5",
         "doctor_id": "DOC-0006",
         "username": "dr.sneha.doc0006",
-        "passwordHash": "ca50041efb75092c18486bb07dc4f9796b184e9fd8f063da71a6a6cd65bd2cc1",
-        "salt": "1e10cdace7da3735353d164a7362ff89",
+        "passwordHash": "b3a3d029d9dd2e02b410d3d60122087f202e28637893b217d0554084a41f8097",
+        "salt": "2c03e78bde939a35c6273cf9df249de9",
         "role": "Doctor",
         "accountStatus": "Active",
         "lastLogin": ""
       },
       {
-        "id": "009f1f55-7b6c-4647-b73d-8e6fc9dfa43d",
+        "id": "d730c98d-a8d1-4a9f-8b3e-885e977870f9",
         "doctor_id": "DOC-0007",
         "username": "dr.meera.doc0007",
-        "passwordHash": "1395100c585f704f220b2b2f947d8d9b2c7772a58ea978a6a0c8e909e45143d7",
-        "salt": "bedaf4bfdb5f66855a00ead4c5beb73a",
+        "passwordHash": "68db05f12560d8ce4e6b43caefd5f3cce535aa3f8de776c62bb5af347a7fa7e2",
+        "salt": "c58e12b6dd480b3b1054befdcae36873",
         "role": "Doctor",
         "accountStatus": "Active",
         "lastLogin": ""
       },
       {
-        "id": "d7cfe8a9-0b4f-426d-94ff-1bca403391a5",
+        "id": "17a4b89d-abb6-4312-a568-25f11b0431e9",
         "doctor_id": "DOC-0008",
         "username": "dr.aditya.doc0008",
-        "passwordHash": "6df06fa94b5f33c20bd4f0b18fa73c31b4a3e1015750c7efacaa330c76956325",
-        "salt": "843fac94a05830d7912705976617e225",
+        "passwordHash": "e9fd94aa4f43cfe6f27b935be6f046d8bab64ffd0aec71ebf9009b6ca58eba56",
+        "salt": "f9f405d7755ce8c4eee67e2d734a42bb",
         "role": "Doctor",
         "accountStatus": "Active",
         "lastLogin": ""
       },
       {
-        "id": "06aa3262-dbd5-4586-9583-94c727b3321d",
+        "id": "1e5fdd98-57b0-4723-916a-6f4fdec08168",
         "doctor_id": "DOC-0009",
         "username": "dr.pooja.doc0009",
-        "passwordHash": "dab2afdc49ed8397802df59c6d7e4f50002275377e9adaf3516435e38683f72c",
-        "salt": "3b68bc2363d820c48f58d881a25941a6",
+        "passwordHash": "083a8f58dc669d4f3c22570d9eaa74dfe9e95e94744e7839e1240c0747029dc1",
+        "salt": "b7fb1edaeee3da0db1fd3b1ea75b1602",
         "role": "Doctor",
         "accountStatus": "Active",
         "lastLogin": ""
       },
       {
-        "id": "6734cc5f-3872-49d9-b4a2-e2d4eeb6ebdb",
+        "id": "c6f345ce-27c8-4141-ab3e-a915011ba7d4",
         "doctor_id": "DOC-0010",
         "username": "dr.nikhil.doc0010",
-        "passwordHash": "38b80e861eaeab7c50392468c6836b62d44009dfdd0cbc46ff4c2c88839524ea",
-        "salt": "da165c3f5186cf935b2d9950d870fa89",
+        "passwordHash": "a97df8dc9a486492f6cd3878eaf6ecacc1e7a5aa8f40a56a040c5c2357f58f6a",
+        "salt": "ee26bcd48f42ee291241e9b8d41fc044",
         "role": "Doctor",
         "accountStatus": "Active",
         "lastLogin": ""
+      }
+    ],
+    "doctor_import_export_history": [
+      {
+        "id": "OP-4936DBC9",
+        "operationType": "IMPORT_CSV",
+        "fileName": "test_10_doctors.csv",
+        "fileFormat": "CSV",
+        "totalRecords": 10,
+        "importedCount": 10,
+        "skippedCount": 0,
+        "failedCount": 0,
+        "exportedCount": 0,
+        "performedBy": "Administrator",
+        "timestamp": "2026-11-17T15:13:58Z",
+        "status": "SUCCESS",
+        "details": "Imported: 10, Updated: 0, Skipped: 0, Failed: 0"
+      },
+      {
+        "id": "OP-45B94E7F",
+        "operationType": "IMPORT_CSV",
+        "fileName": "import_file",
+        "fileFormat": "CSV",
+        "totalRecords": 1,
+        "importedCount": 1,
+        "skippedCount": 0,
+        "failedCount": 0,
+        "exportedCount": 0,
+        "performedBy": "Administrator",
+        "timestamp": "2026-11-17T15:13:59Z",
+        "status": "SUCCESS",
+        "details": "Imported: 1, Updated: 0, Skipped: 0, Failed: 0"
+      },
+      {
+        "id": "OP-682DC643",
+        "operationType": "IMPORT_CSV",
+        "fileName": "import_file",
+        "fileFormat": "CSV",
+        "totalRecords": 1,
+        "importedCount": 0,
+        "skippedCount": 1,
+        "failedCount": 0,
+        "exportedCount": 0,
+        "performedBy": "Administrator",
+        "timestamp": "2026-11-17T15:13:59Z",
+        "status": "SKIPPED",
+        "details": "Imported: 0, Updated: 0, Skipped: 1, Failed: 0"
+      },
+      {
+        "id": "OP-95EC17BB",
+        "operationType": "TEST_OPERATION",
+        "fileName": "audit_test.csv",
+        "fileFormat": "CSV",
+        "totalRecords": 5,
+        "importedCount": 5,
+        "skippedCount": 0,
+        "failedCount": 0,
+        "exportedCount": 0,
+        "performedBy": "AutomatedTester",
+        "timestamp": "2026-11-17T15:14:00Z",
+        "status": "SUCCESS",
+        "details": "History verification unit test"
+      },
+      {
+        "id": "OP-182C9F5F",
+        "operationType": "IMPORT_CSV",
+        "fileName": "test_10_doctors.csv",
+        "fileFormat": "CSV",
+        "totalRecords": 10,
+        "importedCount": 10,
+        "skippedCount": 0,
+        "failedCount": 0,
+        "exportedCount": 0,
+        "performedBy": "Administrator",
+        "timestamp": "2026-11-17T15:14:48Z",
+        "status": "SUCCESS",
+        "details": "Imported: 10, Updated: 0, Skipped: 0, Failed: 0"
+      },
+      {
+        "id": "OP-C8B20E42",
+        "operationType": "IMPORT_CSV",
+        "fileName": "import_file",
+        "fileFormat": "CSV",
+        "totalRecords": 1,
+        "importedCount": 1,
+        "skippedCount": 0,
+        "failedCount": 0,
+        "exportedCount": 0,
+        "performedBy": "Administrator",
+        "timestamp": "2026-11-17T15:14:48Z",
+        "status": "SUCCESS",
+        "details": "Imported: 1, Updated: 0, Skipped: 0, Failed: 0"
+      },
+      {
+        "id": "OP-E5C451FE",
+        "operationType": "IMPORT_CSV",
+        "fileName": "import_file",
+        "fileFormat": "CSV",
+        "totalRecords": 1,
+        "importedCount": 0,
+        "skippedCount": 1,
+        "failedCount": 0,
+        "exportedCount": 0,
+        "performedBy": "Administrator",
+        "timestamp": "2026-11-17T15:14:48Z",
+        "status": "SKIPPED",
+        "details": "Imported: 0, Updated: 0, Skipped: 1, Failed: 0"
+      },
+      {
+        "id": "OP-5030A06D",
+        "operationType": "TEST_OPERATION",
+        "fileName": "audit_test.csv",
+        "fileFormat": "CSV",
+        "totalRecords": 5,
+        "importedCount": 5,
+        "skippedCount": 0,
+        "failedCount": 0,
+        "exportedCount": 0,
+        "performedBy": "AutomatedTester",
+        "timestamp": "2026-11-17T15:14:48Z",
+        "status": "SUCCESS",
+        "details": "History verification unit test"
+      },
+      {
+        "id": "OP-3721790F",
+        "operationType": "IMPORT_CSV",
+        "fileName": "test_10_doctors.csv",
+        "fileFormat": "CSV",
+        "totalRecords": 10,
+        "importedCount": 10,
+        "skippedCount": 0,
+        "failedCount": 0,
+        "exportedCount": 0,
+        "performedBy": "Administrator",
+        "timestamp": "2026-11-17T15:15:31Z",
+        "status": "SUCCESS",
+        "details": "Imported: 10, Updated: 0, Skipped: 0, Failed: 0"
+      },
+      {
+        "id": "OP-E44079BA",
+        "operationType": "IMPORT_CSV",
+        "fileName": "import_file",
+        "fileFormat": "CSV",
+        "totalRecords": 1,
+        "importedCount": 1,
+        "skippedCount": 0,
+        "failedCount": 0,
+        "exportedCount": 0,
+        "performedBy": "Administrator",
+        "timestamp": "2026-11-17T15:15:31Z",
+        "status": "SUCCESS",
+        "details": "Imported: 1, Updated: 0, Skipped: 0, Failed: 0"
+      },
+      {
+        "id": "OP-68F61B27",
+        "operationType": "IMPORT_CSV",
+        "fileName": "import_file",
+        "fileFormat": "CSV",
+        "totalRecords": 1,
+        "importedCount": 0,
+        "skippedCount": 1,
+        "failedCount": 0,
+        "exportedCount": 0,
+        "performedBy": "Administrator",
+        "timestamp": "2026-11-17T15:15:31Z",
+        "status": "SKIPPED",
+        "details": "Imported: 0, Updated: 0, Skipped: 1, Failed: 0"
+      },
+      {
+        "id": "OP-DE6BFE8A",
+        "operationType": "TEST_OPERATION",
+        "fileName": "audit_test.csv",
+        "fileFormat": "CSV",
+        "totalRecords": 5,
+        "importedCount": 5,
+        "skippedCount": 0,
+        "failedCount": 0,
+        "exportedCount": 0,
+        "performedBy": "AutomatedTester",
+        "timestamp": "2026-11-17T15:15:32Z",
+        "status": "SUCCESS",
+        "details": "History verification unit test"
       }
     ]
   }
