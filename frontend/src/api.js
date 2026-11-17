@@ -168,7 +168,35 @@ export const api = {
       method: 'POST'
     });
   },
+  previewDoctorImport: (file) => {
+    const formData = new FormData();
+    formData.append('file', file);
+    return request('/api/doctors/import/preview', {
+      method: 'POST',
+      body: formData
+    });
+  },
+  commitDoctorImport: (data) =>
+    request('/api/doctors/import/commit', {
+      method: 'POST',
+      body: JSON.stringify(data)
+    }),
+  getDoctorHistory: () => request('/api/doctors/history'),
   exportDoctorsJsonUrl: '/api/doctors/export-json',
+  csvTemplateUrl: '/api/doctors/templates/csv',
+  jsonTemplateUrl: '/api/doctors/templates/json',
+  getCsvExportUrl: (params = {}) => {
+    const qs = new URLSearchParams(params).toString();
+    return `/api/doctors/export/csv${qs ? `?${qs}` : ''}`;
+  },
+  getJsonExportUrl: (params = {}) => {
+    const qs = new URLSearchParams(params).toString();
+    return `/api/doctors/export-json${qs ? `?${qs}` : ''}`;
+  },
+  getPdfExportUrl: (params = {}) => {
+    const qs = new URLSearchParams(params).toString();
+    return `/api/doctors/export/pdf${qs ? `?${qs}` : ''}`;
+  },
 
   // Reports
   getDashboardSummary: () => request('/api/reports/dashboard'),

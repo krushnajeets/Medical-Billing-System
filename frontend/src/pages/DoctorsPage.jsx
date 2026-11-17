@@ -30,11 +30,22 @@ import {
   Upload,
   Download,
   FileJson,
+  FileSpreadsheet,
   RefreshCw,
-  Sparkles
+  Sparkles,
+  History,
+  CheckSquare,
+  Square,
+  HelpCircle,
+  ChevronDown,
+  ChevronUp,
+  ShieldCheck
 } from 'lucide-react';
 import { posSound } from '../utils/sound';
 import DoctorFormModal from '../components/DoctorFormModal';
+import DoctorImportPreviewModal from '../components/DoctorImportPreviewModal';
+import DoctorExportModal from '../components/DoctorExportModal';
+import DoctorHistoryModal from '../components/DoctorHistoryModal';
 
 export default function DoctorsPage() {
   const [doctors, setDoctors] = useState([]);
@@ -48,18 +59,37 @@ export default function DoctorsPage() {
   const [revenueData, setRevenueData] = useState({ totalRevenue: 0, totalConsultations: 0, doctors: [] });
   const [revenueLoading, setRevenueLoading] = useState(false);
 
-  // Add / Edit Modal
+  // Selection state for batch actions & targeted export
+  const [selectedDoctorIds, setSelectedDoctorIds] = useState([]);
+
+  // Modals state
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingDoctorId, setEditingDoctorId] = useState(null);
-
-  // Quick Dossier View Modal
   const [viewingDoctor, setViewingDoctor] = useState(null);
 
-  // Import / Export State
-  const [importing, setImporting] = useState(false);
+  // Import / Export Preview Modals
+  const [previewModalOpen, setPreviewModalOpen] = useState(false);
+  const [previewData, setPreviewData] = useState(null);
+  const [exportModalOpen, setExportModalOpen] = useState(false);
+  const [historyModalOpen, setHistoryModalOpen] = useState(false);
+
+  // Import Summary (after commit)
   const [importSummary, setImportSummary] = useState(null);
   const [isImportSummaryOpen, setIsImportSummaryOpen] = useState(false);
-  const importFileInputRef = useRef(null);
+
+  // UI helpers
+  const [toastMessage, setToastMessage] = useState('');
+  const [showTemplateHelp, setShowTemplateHelp] = useState(false);
+  const [importingFile, setImportingFile] = useState(false);
+
+  // Hidden File Inputs for JSON and CSV
+  const jsonFileInputRef = useRef(null);
+  const csvFileInputRef = useRef(null);
+
+  const showToast = (msg, duration = 3500) => {
+    setToastMessage(msg);
+    setTimeout(() => setToastMessage(''), duration);
+  };
 
   const fetchDoctors = async () => {
     setLoading(true);
@@ -99,17 +129,53 @@ export default function DoctorsPage() {
     }
   }, [viewMode]);
 
+  // Keyboard Shortcuts Listener
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      // Ctrl+Alt+A: Add Doctor
+      if (e.ctrlKey && e.altKey && (e.key === 'a' || e.key === 'A')) {
+        e.preventDefault();
+        handleOpenAdd();
+        return;
+      }
+      // Ctrl+Alt+R: Refresh Doctor List
+      if (e.ctrlKey && e.altKey && (e.key === 'r' || e.key === 'R')) {
+        e.preventDefault();
+        handleRefresh();
+        return;
+      }
+      // Ctrl+Alt+E: Open Export Dialog
+      if (e.ctrlKey && e.altKey && (e.key === 'e' || e.key === 'E')) {
+        e.preventDefault();
+        handleOpenExport();
+        return;
+      }
+      // Ctrl+Alt+H: Open History Dialog
+      if (e.ctrlKey && e.altKey && (e.key === 'h' || e.key === 'H')) {
+        e.preventDefault();
+        setHistoryModalOpen(true);
+        return;
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
+  // ── Doctor Add / Edit Handlers ──
   const handleOpenAdd = () => {
+    posSound.playClick();
     setEditingDoctorId(null);
     setIsModalOpen(true);
   };
 
   const handleOpenEdit = (doc) => {
+    posSound.playClick();
     setEditingDoctorId(doc.id || doc.doctorId);
     setIsModalOpen(true);
   };
 
   const handleViewDossier = async (doc) => {
+    posSound.playClick();
     try {
       const res = await api.getDoctor(doc.id || doc.doctorId);
       if (res.success && res.doctor) {
@@ -130,62 +196,125 @@ export default function DoctorsPage() {
     try {
       await api.deleteDoctor(doc.id || doc.doctorId);
       posSound.playSuccess();
+      showToast(`Doctor ${docName} removed from registry.`);
       fetchDoctors();
       if (viewMode === 'revenue') fetchRevenue();
     } catch (err) {
       alert(err.message || 'Failed to delete doctor');
-    }
-  };
-
-  // ── Import Sample Doctors Logic ──
-  const executeDoctorImport = async (file = null) => {
-    setImporting(true);
-    try {
-      const res = await api.importSampleDoctors(file);
-      if (res.success && res.summary) {
-        posSound.playSuccess();
-        setImportSummary(res.summary);
-        setIsImportSummaryOpen(true);
-        fetchDoctors();
-        if (viewMode === 'revenue') fetchRevenue();
-      } else {
-        throw new Error(res.message || 'Import failed.');
-      }
-    } catch (err) {
-      alert(`Import error: ${err.message || 'Failed to import sample doctors'}`);
       posSound.playWarning();
-    } finally {
-      setImporting(false);
-      if (importFileInputRef.current) {
-        importFileInputRef.current.value = '';
-      }
     }
   };
 
-  const handleImportSampleClick = () => {
-    const useDefault = confirm(
-      "Import 10 Sample Doctors:\n\nClick 'OK' to load the standard 10 sample doctors (sample_doctors.json) across 10 medical specializations.\n\nClick 'Cancel' if you want to browse and select a custom JSON file."
+  // ── Doctor Selection Handlers ──
+  const handleToggleSelectDoctor = (docId) => {
+    setSelectedDoctorIds((prev) =>
+      prev.includes(docId) ? prev.filter((id) => id !== docId) : [...prev, docId]
     );
-    if (useDefault) {
-      executeDoctorImport(null);
-    } else {
-      importFileInputRef.current?.click();
-    }
   };
 
-  const handleFileSelected = (e) => {
+  const handleSelectAllDoctors = () => {
+    const allIds = doctors.map((d) => d.doctorId || d.id);
+    setSelectedDoctorIds(allIds);
+  };
+
+  const handleDeselectAllDoctors = () => {
+    setSelectedDoctorIds([]);
+  };
+
+  // ── Import Workflow (CSV & JSON Preview) ──
+  const handleFilePickedForPreview = async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    if (!confirm(`Confirm importing doctors from file '${file.name}'?`)) {
+
+    setImportingFile(true);
+    posSound.playClick();
+    try {
+      const res = await api.previewDoctorImport(file);
+      if (res.success) {
+        setPreviewData(res);
+        setPreviewModalOpen(true);
+      } else {
+        alert(res.message || 'Failed to parse import file.');
+        posSound.playWarning();
+      }
+    } catch (err) {
+      alert(`Import error: ${err.message || 'Failed to preview file.'}`);
+      posSound.playWarning();
+    } finally {
+      setImportingFile(false);
       e.target.value = '';
-      return;
     }
-    executeDoctorImport(file);
   };
 
-  const handleExportDoctors = () => {
+  const handleCommitSuccess = (summary) => {
+    setImportSummary(summary);
+    setIsImportSummaryOpen(true);
+    fetchDoctors();
+    if (viewMode === 'revenue') fetchRevenue();
+    showToast(`Successfully processed ${summary.total_selected} doctor records!`);
+  };
+
+  // ── 9 Action Handlers ──
+
+  // Button 1: Add Doctor -> handleOpenAdd()
+
+  // Button 2: Import JSON
+  const handleTriggerImportJson = () => {
     posSound.playClick();
-    window.open('/api/doctors/export-json', '_blank');
+    jsonFileInputRef.current?.click();
+  };
+
+  // Button 3: Import CSV
+  const handleTriggerImportCsv = () => {
+    posSound.playClick();
+    csvFileInputRef.current?.click();
+  };
+
+  // Button 4: Export JSON
+  const handleTriggerExportJson = () => {
+    posSound.playClick();
+    setExportModalOpen(true);
+  };
+
+  // Button 5: Export CSV
+  const handleTriggerExportCsv = () => {
+    posSound.playClick();
+    setExportModalOpen(true);
+  };
+
+  // Button 6: Export PDF
+  const handleTriggerExportPdf = () => {
+    posSound.playClick();
+    setExportModalOpen(true);
+  };
+
+  // Button 7: Download CSV Template
+  const handleDownloadCsvTemplate = () => {
+    posSound.playClick();
+    window.open(api.csvTemplateUrl, '_blank');
+    showToast('Downloaded doctor_import_template.csv');
+  };
+
+  // Button 8: Download JSON Template
+  const handleDownloadJsonTemplate = () => {
+    posSound.playClick();
+    window.open(api.jsonTemplateUrl, '_blank');
+    showToast('Downloaded doctor_import_template.json');
+  };
+
+  // Button 9: Refresh Doctor List
+  const handleRefresh = () => {
+    posSound.playClick();
+    setSelectedDoctorIds([]);
+    fetchDoctors();
+    if (viewMode === 'revenue') fetchRevenue();
+    showToast('Doctor directory refreshed.');
+  };
+
+  // Button 10: Open History
+  const handleOpenHistory = () => {
+    posSound.playClick();
+    setHistoryModalOpen(true);
   };
 
   // Metrics computation
@@ -199,39 +328,57 @@ export default function DoctorsPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-50/70 p-4 sm:p-6 lg:p-7 select-none space-y-6 max-w-7xl mx-auto">
+    <div className="min-h-screen bg-slate-50/70 p-4 sm:p-6 lg:p-7 select-none space-y-5 max-w-7xl mx-auto">
 
-      {/* ── Page Header ── */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      {/* Hidden File Inputs for Import */}
+      <input
+        ref={jsonFileInputRef}
+        type="file"
+        accept=".json,application/json"
+        className="hidden"
+        onChange={handleFilePickedForPreview}
+      />
+      <input
+        ref={csvFileInputRef}
+        type="file"
+        accept=".csv,text/csv,application/vnd.ms-excel"
+        className="hidden"
+        onChange={handleFilePickedForPreview}
+      />
+
+      {/* Toast Alert Banner */}
+      {toastMessage && (
+        <div className="fixed top-5 right-5 z-[2000] bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-2.5 text-xs font-semibold border border-slate-700 animate-slide-in">
+          <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+          <span>{toastMessage}</span>
+        </div>
+      )}
+
+      {/* ── Top Header Toolbar with Branding & Mode Switcher ── */}
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white shadow-md shadow-blue-600/20">
-              <Stethoscope className="w-5 h-5 text-white" strokeWidth={2.5} />
+            <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-600 to-blue-700 flex items-center justify-center text-white shadow-md shadow-blue-600/25 shrink-0">
+              <Stethoscope className="w-6 h-6 text-white" strokeWidth={2.3} />
             </div>
             <div>
-              <h2 className="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
-                <span>Doctors Management &amp; Registry</span>
+              <div className="flex items-center gap-2">
+                <h2 className="text-2xl font-black text-slate-900 tracking-tight">
+                  Doctor Management &amp; Registry
+                </h2>
                 <span className="text-xs px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-800 border border-blue-200 font-mono font-bold">
                   {doctors.length} Doctors
                 </span>
-              </h2>
+              </div>
               <p className="text-xs text-slate-500 font-medium mt-0.5">
-                Hospital OPD schedules, clinical credentials, consultation fees &amp; doctor billing ledger
+                Enterprise doctor directory, consultation fee schedules, clinical OPD timings, and multi-format batch operations
               </p>
             </div>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-          {/* Hidden File Input for Custom JSON Upload */}
-          <input
-            ref={importFileInputRef}
-            type="file"
-            accept=".json,application/json"
-            className="hidden"
-            onChange={handleFileSelected}
-          />
-
+        {/* View Switcher & Audit History */}
+        <div className="flex items-center gap-2">
           {/* Mode Switcher */}
           <div className="bg-slate-200/80 p-1 rounded-2xl flex items-center gap-1 text-xs font-bold text-slate-600">
             <button
@@ -253,42 +400,199 @@ export default function DoctorsPage() {
             </button>
           </div>
 
-          {/* Export Doctors to JSON Button */}
+          {/* Audit History Button */}
           <button
             type="button"
-            onClick={handleExportDoctors}
-            className="px-3.5 py-2.5 bg-white hover:bg-slate-100 text-slate-700 font-bold text-xs rounded-2xl border border-slate-200 transition shadow-2xs flex items-center gap-1.5 active:scale-95"
-            title="Export all doctor records to JSON file"
+            onClick={handleOpenHistory}
+            className="px-3.5 py-2 bg-white hover:bg-slate-100 text-slate-700 font-bold text-xs rounded-2xl border border-slate-200 transition shadow-2xs flex items-center gap-1.5 active:scale-95"
+            title="View Import/Export Activity Audit Log (Ctrl+Alt+H)"
           >
-            <Download className="w-4 h-4 text-slate-500" />
-            <span>Export Doctors</span>
-          </button>
-
-          {/* Import 10 Sample Doctors Button */}
-          <button
-            type="button"
-            disabled={importing}
-            onClick={handleImportSampleClick}
-            className="px-4 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold text-xs rounded-2xl transition shadow-md shadow-emerald-600/25 flex items-center gap-2 active:scale-95 disabled:opacity-60"
-            title="Import 10 realistic sample doctor records from JSON"
-          >
-            {importing ? (
-              <RefreshCw className="w-4 h-4 animate-spin text-white" />
-            ) : (
-              <FileJson className="w-4 h-4 text-emerald-200" />
-            )}
-            <span>{importing ? 'Importing Doctors...' : 'Import 10 Sample Doctors'}</span>
-          </button>
-
-          {/* Register New Doctor Button */}
-          <button
-            onClick={handleOpenAdd}
-            className="px-5 py-2.5 bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 hover:from-blue-700 hover:to-indigo-700 text-white font-extrabold text-xs rounded-2xl transition shadow-md shadow-blue-600/25 flex items-center gap-2 active:scale-95"
-          >
-            <UserPlus2 className="w-4 h-4" />
-            <span>Register New Doctor</span>
+            <History className="w-4 h-4 text-slate-500" />
+            <span className="hidden sm:inline">Audit Log</span>
           </button>
         </div>
+      </div>
+
+      {/* ── 9 MAIN BUTTONS ACTION BAR ── */}
+      <div className="bg-white rounded-3xl p-3 sm:p-4 border border-slate-200/80 shadow-2xs space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
+          {/* Left Button Group: Registration & Primary Actions */}
+          <div className="flex flex-wrap items-center gap-2">
+            {/* Button 1: Add Doctor */}
+            <button
+              type="button"
+              onClick={handleOpenAdd}
+              className="px-4 py-2.5 bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 hover:from-blue-700 hover:to-indigo-700 text-white font-extrabold text-xs rounded-2xl transition shadow-md shadow-blue-600/25 flex items-center gap-2 active:scale-95"
+              title="Register a new doctor profile (Ctrl+Alt+A)"
+            >
+              <UserPlus2 className="w-4 h-4" />
+              <span>Add Doctor</span>
+            </button>
+
+            {/* Button 2: Import JSON */}
+            <button
+              type="button"
+              disabled={importingFile}
+              onClick={handleTriggerImportJson}
+              className="px-3.5 py-2.5 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 font-bold text-xs rounded-2xl transition flex items-center gap-1.5 active:scale-95 disabled:opacity-60"
+              title="Import doctors from JSON file with validation & preview"
+            >
+              <FileJson className="w-4 h-4 text-blue-600" />
+              <span>Import JSON</span>
+            </button>
+
+            {/* Button 3: Import CSV */}
+            <button
+              type="button"
+              disabled={importingFile}
+              onClick={handleTriggerImportCsv}
+              className="px-3.5 py-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-xs rounded-2xl transition flex items-center gap-1.5 active:scale-95 disabled:opacity-60"
+              title="Import doctors from CSV file with column validation & preview"
+            >
+              <FileSpreadsheet className="w-4 h-4 text-emerald-600" />
+              <span>Import CSV</span>
+            </button>
+
+            <div className="h-6 w-px bg-slate-200 mx-1 hidden sm:block" />
+
+            {/* Button 4: Export JSON */}
+            <button
+              type="button"
+              onClick={handleTriggerExportJson}
+              className="px-3 py-2 bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold text-xs rounded-xl border border-slate-200 transition flex items-center gap-1.5 active:scale-95"
+              title="Export doctor records to JSON schema format"
+            >
+              <Download className="w-3.5 h-3.5 text-blue-500" />
+              <span>Export JSON</span>
+            </button>
+
+            {/* Button 5: Export CSV */}
+            <button
+              type="button"
+              onClick={handleTriggerExportCsv}
+              className="px-3 py-2 bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold text-xs rounded-xl border border-slate-200 transition flex items-center gap-1.5 active:scale-95"
+              title="Export doctor records to CSV (Excel compatible with UTF-8-SIG)"
+            >
+              <Download className="w-3.5 h-3.5 text-emerald-600" />
+              <span>Export CSV</span>
+            </button>
+
+            {/* Button 6: Export PDF */}
+            <button
+              type="button"
+              onClick={handleTriggerExportPdf}
+              className="px-3 py-2 bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold text-xs rounded-xl border border-slate-200 transition flex items-center gap-1.5 active:scale-95"
+              title="Generate professional medical doctor directory or dossier PDF report"
+            >
+              <FileText className="w-3.5 h-3.5 text-rose-600" />
+              <span>Export PDF</span>
+            </button>
+          </div>
+
+          {/* Right Button Group: Templates & Utility */}
+          <div className="flex flex-wrap items-center gap-2">
+            {/* Button 7: Download CSV Template */}
+            <button
+              type="button"
+              onClick={handleDownloadCsvTemplate}
+              className="px-3 py-2 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs rounded-xl border border-slate-200 transition flex items-center gap-1.5 active:scale-95"
+              title="Download official doctor import template in CSV format"
+            >
+              <Download className="w-3.5 h-3.5 text-slate-400" />
+              <span>CSV Template</span>
+            </button>
+
+            {/* Button 8: Download JSON Template */}
+            <button
+              type="button"
+              onClick={handleDownloadJsonTemplate}
+              className="px-3 py-2 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs rounded-xl border border-slate-200 transition flex items-center gap-1.5 active:scale-95"
+              title="Download official doctor import template in JSON format"
+            >
+              <Download className="w-3.5 h-3.5 text-slate-400" />
+              <span>JSON Template</span>
+            </button>
+
+            {/* Button 9: Refresh Doctor List */}
+            <button
+              type="button"
+              onClick={handleRefresh}
+              className="p-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl transition active:scale-95"
+              title="Refresh Doctor Registry (Ctrl+Alt+R)"
+            >
+              <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
+            </button>
+
+            {/* Quick Template Guidelines Toggle */}
+            <button
+              type="button"
+              onClick={() => setShowTemplateHelp((prev) => !prev)}
+              className="p-2.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl transition"
+              title="View CSV/JSON Import Guidelines"
+            >
+              <HelpCircle className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+
+        {/* Collapsible Template Instructions Helper */}
+        {showTemplateHelp && (
+          <div className="p-3.5 bg-blue-50/60 rounded-2xl border border-blue-100 text-xs text-blue-900 space-y-1.5 animate-fade-in">
+            <div className="flex items-center justify-between font-bold text-[11px] text-blue-800 uppercase tracking-wide">
+              <span className="flex items-center gap-1.5">
+                <ShieldCheck className="w-4 h-4 text-blue-600" />
+                Doctor CSV &amp; JSON Import Formatting Standards:
+              </span>
+              <button onClick={() => setShowTemplateHelp(false)} className="text-blue-500 hover:text-blue-700">
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 pt-1 text-[11px]">
+              <div className="p-2 bg-white rounded-xl border border-blue-100">
+                <span className="font-bold text-slate-700 block">Semicolon Multi-Value Delimiter</span>
+                <span className="text-slate-500">For qualifications and working days, use semicolons: <code>MBBS;MD</code> and <code>Monday;Tuesday;Wednesday</code></span>
+              </div>
+              <div className="p-2 bg-white rounded-xl border border-blue-100">
+                <span className="font-bold text-slate-700 block">Date &amp; Time Standards</span>
+                <span className="text-slate-500">Use <code>YYYY-MM-DD</code> for dates (e.g. <code>1985-05-12</code>) and 24-hr <code>HH:MM</code> for shifts (e.g. <code>09:00</code> to <code>13:00</code>)</span>
+              </div>
+              <div className="p-2 bg-white rounded-xl border border-blue-100">
+                <span className="font-bold text-slate-700 block">Numeric Fee &amp; Contact Formats</span>
+                <span className="text-slate-500">Enter plain numeric INR fees (e.g. <code>500</code> without symbols) and standard 10-digit Indian mobile numbers</span>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Floating Multi-Doctor Selection Toolbar */}
+        {selectedDoctorIds.length > 0 && (
+          <div className="p-2.5 bg-blue-50 border border-blue-200 rounded-2xl flex items-center justify-between animate-fade-in text-xs">
+            <div className="flex items-center gap-2">
+              <span className="font-extrabold text-blue-950 font-mono">
+                {selectedDoctorIds.length}
+              </span>
+              <span className="text-blue-800 font-medium">doctors selected for batch export or actions</span>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={handleDeselectAllDoctors}
+                className="px-2.5 py-1 text-slate-600 hover:text-slate-900 font-semibold"
+              >
+                Clear Selection
+              </button>
+              <button
+                type="button"
+                onClick={() => setExportModalOpen(true)}
+                className="px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl transition flex items-center gap-1.5 shadow-xs"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Export {selectedDoctorIds.length} Selected</span>
+              </button>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* ── Key Performance Metrics ── */}
@@ -375,6 +679,21 @@ export default function DoctorsPage() {
             <option value="Inactive">Inactive</option>
           </select>
 
+          {/* Quick Select All Toggle */}
+          <button
+            type="button"
+            onClick={selectedDoctorIds.length === doctors.length ? handleDeselectAllDoctors : handleSelectAllDoctors}
+            className="px-3 py-2 bg-slate-50 hover:bg-slate-100 text-slate-600 font-bold text-xs rounded-xl border border-slate-200 transition flex items-center gap-1.5"
+            title="Toggle selection for all doctors in view"
+          >
+            {selectedDoctorIds.length > 0 && selectedDoctorIds.length === doctors.length ? (
+              <CheckSquare className="w-4 h-4 text-blue-600" />
+            ) : (
+              <Square className="w-4 h-4 text-slate-400" />
+            )}
+            <span>{selectedDoctorIds.length === doctors.length ? 'Deselect All' : 'Select All'}</span>
+          </button>
+
           {(search || selectedDept !== 'all' || selectedStatus !== 'all') && (
             <button
               onClick={() => { setSearch(''); setSelectedDept('all'); setSelectedStatus('all'); }}
@@ -409,23 +728,34 @@ export default function DoctorsPage() {
               <p className="text-xs text-slate-500 mt-1 max-w-sm">
                 {search || selectedDept !== 'all'
                   ? 'No doctor matches your search filters. Try clearing your search.'
-                  : 'Register doctors to set consultation fee schedules, assign OPD chambers, and connect with patient billing receipts.'}
+                  : 'Register doctors or import sample records to set consultation fee schedules, assign OPD chambers, and connect with patient billing receipts.'}
               </p>
             </div>
             {!search && selectedDept === 'all' && (
-              <button
-                onClick={handleOpenAdd}
-                className="px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-extrabold text-xs rounded-2xl shadow-lg shadow-blue-600/25 transition active:scale-95 flex items-center gap-2"
-              >
-                <UserPlus2 className="w-4 h-4" />
-                Register First Doctor
-              </button>
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  onClick={handleOpenAdd}
+                  className="px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-extrabold text-xs rounded-2xl shadow-lg shadow-blue-600/25 transition active:scale-95 flex items-center gap-2"
+                >
+                  <UserPlus2 className="w-4 h-4" />
+                  Register First Doctor
+                </button>
+                <button
+                  onClick={handleTriggerImportCsv}
+                  className="px-5 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs rounded-2xl shadow-lg shadow-emerald-600/25 transition active:scale-95 flex items-center gap-2"
+                >
+                  <FileSpreadsheet className="w-4 h-4" />
+                  Import Doctors (CSV)
+                </button>
+              </div>
             )}
           </div>
         ) : (
           /* Grid of Doctor Cards */
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
             {doctors.map((doc) => {
+              const docKey = doc.doctorId || doc.id;
+              const isSelected = selectedDoctorIds.includes(docKey);
               const status = doc.availabilityStatus || 'Available';
               const isAvailable = status === 'Available';
               const isOnLeave = status === 'On Leave';
@@ -433,12 +763,28 @@ export default function DoctorsPage() {
 
               return (
                 <div
-                  key={doc.id || doc.doctorId}
-                  className="bg-white rounded-2xl border border-slate-200/80 shadow-2xs hover:shadow-md transition-all duration-200 flex flex-col justify-between overflow-hidden group"
+                  key={docKey}
+                  className={`bg-white rounded-2xl border transition-all duration-200 flex flex-col justify-between overflow-hidden group ${
+                    isSelected ? 'border-blue-500 ring-2 ring-blue-500/20 shadow-md' : 'border-slate-200/80 shadow-2xs hover:shadow-md'
+                  }`}
                 >
                   <div className="p-4 space-y-3.5">
                     {/* Top Doctor Row */}
                     <div className="flex items-start gap-3">
+                      {/* Checkbox for Multi-select */}
+                      <button
+                        type="button"
+                        onClick={() => handleToggleSelectDoctor(docKey)}
+                        className="mt-1 text-slate-400 hover:text-blue-600 transition"
+                        title={isSelected ? 'Deselect Doctor' : 'Select Doctor'}
+                      >
+                        {isSelected ? (
+                          <CheckSquare className="w-4 h-4 text-blue-600" />
+                        ) : (
+                          <Square className="w-4 h-4 text-slate-300 group-hover:text-slate-400" />
+                        )}
+                      </button>
+
                       <div className="relative shrink-0">
                         {doc.photoUrl ? (
                           <img
@@ -498,50 +844,50 @@ export default function DoctorsPage() {
 
                     {/* Reg No & Contact */}
                     <div className="space-y-1 text-[11px] text-slate-600 pt-1">
-                      {doc.registrationNumber && (
-                        <div className="flex items-center gap-1.5">
-                          <Award className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                          <span className="font-mono text-[10px] font-semibold text-slate-700 truncate">
-                            Reg: {doc.registrationNumber}
-                          </span>
-                        </div>
-                      )}
-                      {(doc.mobile || doc.phone) && (
-                        <div className="flex items-center gap-1.5">
-                          <Phone className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                          <span className="font-mono text-slate-700 font-medium">
-                            {doc.mobile || doc.phone}
-                          </span>
+                      <div className="flex items-center justify-between">
+                        <span className="text-[10px] text-slate-400">Reg No:</span>
+                        <span className="font-mono font-bold text-slate-800 text-[10px]">
+                          {doc.registrationNumber || 'DEMO-MH-REG'}
+                        </span>
+                      </div>
+                      {doc.mobile && (
+                        <div className="flex items-center gap-1.5 text-slate-700">
+                          <Phone className="w-3 h-3 text-blue-500" />
+                          <span className="font-mono font-bold">{doc.mobile}</span>
                         </div>
                       )}
                     </div>
                   </div>
 
-                  {/* Card Bottom Actions */}
-                  <div className="border-t border-slate-100 px-4 py-2.5 bg-slate-50/70 flex items-center justify-between gap-2">
-                    <button
-                      type="button"
-                      onClick={() => handleViewDossier(doc)}
-                      className="text-xs font-bold text-slate-600 hover:text-blue-700 transition flex items-center gap-1"
-                    >
-                      <Eye className="w-3.5 h-3.5" />
-                      <span>View Profile</span>
-                    </button>
+                  {/* Card Action Bar */}
+                  <div className="px-4 py-2.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-xs">
+                    <span className="text-[10px] font-bold text-slate-500 flex items-center gap-1">
+                      <span className={`w-2 h-2 rounded-full ${isAvailable ? 'bg-emerald-500' : isBusy ? 'bg-amber-500' : 'bg-slate-400'}`} />
+                      {status}
+                    </span>
 
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={() => handleViewDossier(doc)}
+                        className="p-1.5 rounded-lg text-slate-500 hover:text-blue-600 hover:bg-blue-50 transition"
+                        title="View Full Doctor Dossier"
+                      >
+                        <Eye className="w-3.5 h-3.5" />
+                      </button>
                       <button
                         type="button"
                         onClick={() => handleOpenEdit(doc)}
-                        className="p-1.5 rounded-lg bg-white hover:bg-blue-50 text-slate-600 hover:text-blue-700 border border-slate-200 transition"
-                        title="Edit Doctor Profile"
+                        className="p-1.5 rounded-lg text-slate-500 hover:text-emerald-600 hover:bg-emerald-50 transition"
+                        title="Edit Doctor Record"
                       >
                         <Edit className="w-3.5 h-3.5" />
                       </button>
                       <button
                         type="button"
                         onClick={() => handleDelete(doc)}
-                        className="p-1.5 rounded-lg bg-white hover:bg-rose-50 text-slate-400 hover:text-rose-600 border border-slate-200 transition"
-                        title="Delete Doctor"
+                        className="p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition"
+                        title="Remove from Registry"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -553,47 +899,52 @@ export default function DoctorsPage() {
           </div>
         )
       ) : (
-        /* ==================== DOCTOR REVENUE & CONSULTATIONS REPORT ==================== */
-        <div className="bg-white rounded-2xl border border-slate-200/80 shadow-2xs overflow-hidden">
-          <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        /* ==================== DOCTOR REVENUE REPORT VIEW ==================== */
+        <div className="bg-white rounded-3xl border border-slate-200/80 shadow-2xs overflow-hidden">
+          <div className="p-5 bg-gradient-to-r from-blue-700 via-indigo-700 to-sky-700 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
-              <h3 className="font-extrabold text-sm text-slate-900">
-                Doctor-Wise Billing &amp; Consultation Revenue
-              </h3>
-              <p className="text-[11px] text-slate-500 mt-0.5">
-                Aggregated sales, prescriptions, and billing receipts attributed to consulting doctors
+              <h3 className="font-black text-lg">Doctor Consultation &amp; Billing Ledger</h3>
+              <p className="text-xs text-blue-100 mt-0.5">
+                Doctor-wise prescription sales, consultation counts, and gross hospital billing revenue
               </p>
             </div>
-            <div className="text-right">
-              <span className="text-[10px] text-slate-400 font-bold uppercase block">Total Attributed Revenue</span>
-              <span className="font-mono font-black text-lg text-emerald-700">
-                ₹{Number(revenueData.totalRevenue || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
-              </span>
+            <div className="flex items-center gap-4 text-right">
+              <div>
+                <span className="text-[10px] uppercase tracking-wider text-blue-200 font-bold block">Total Consultations</span>
+                <span className="font-mono font-black text-xl">{revenueData.totalConsultations}</span>
+              </div>
+              <div className="h-8 w-px bg-blue-500/50" />
+              <div>
+                <span className="text-[10px] uppercase tracking-wider text-blue-200 font-bold block">Gross OPD Revenue</span>
+                <span className="font-mono font-black text-xl text-emerald-300">
+                  ₹{Number(revenueData.totalRevenue || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
+                </span>
+              </div>
             </div>
           </div>
 
-          <table className="w-full text-left text-xs border-collapse">
-            <thead>
-              <tr className="bg-slate-50/80 border-b border-slate-200 text-slate-500 font-bold uppercase text-[10px]">
-                <th className="py-3 px-4">Doctor Name</th>
+          <table className="w-full text-left text-xs">
+            <thead className="bg-slate-100 text-[10px] font-bold text-slate-500 uppercase tracking-wider border-b border-slate-200">
+              <tr>
+                <th className="py-3 px-4">Doctor</th>
                 <th className="py-3 px-3">Specialization &amp; Dept</th>
-                <th className="py-3 px-3 text-center">Consultations / Bills</th>
-                <th className="py-3 px-4 text-right">Total Attributed Revenue</th>
-                <th className="py-3 px-3 text-right">Avg. Revenue / Bill</th>
+                <th className="py-3 px-3 text-center">Consultations</th>
+                <th className="py-3 px-4 text-right">Total Revenue (₹)</th>
+                <th className="py-3 px-3 text-right">Avg. Ticket (₹)</th>
                 <th className="py-3 px-4 text-center">Last Active</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 font-medium text-slate-700">
+            <tbody className="divide-y divide-slate-100">
               {revenueLoading ? (
                 <tr>
-                  <td colSpan={6} className="py-12 text-center text-slate-400 font-semibold">
-                    Compiling doctor revenue analytics...
+                  <td colSpan="6" className="py-12 text-center text-slate-400 font-semibold">
+                    Loading revenue records...
                   </td>
                 </tr>
               ) : revenueData.doctors.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="py-12 text-center text-slate-400">
-                    No doctor consultation bills recorded yet.
+                  <td colSpan="6" className="py-12 text-center text-slate-400">
+                    No doctor consultations or prescription billing history found.
                   </td>
                 </tr>
               ) : (
@@ -637,7 +988,7 @@ export default function DoctorsPage() {
       {/* ── Quick Dossier Modal ── */}
       {viewingDoctor && (
         <div
-          className="fixed inset-0 z-[1000] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm"
+          className="fixed inset-0 z-[1000] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-fade-in"
           onClick={() => setViewingDoctor(null)}
         >
           <div
@@ -731,30 +1082,7 @@ export default function DoctorsPage() {
                 </div>
               </div>
 
-              {/* OPD Timing Slots */}
-              {viewingDoctor.schedules && viewingDoctor.schedules.length > 0 && (
-                <div className="space-y-1.5">
-                  <span className="font-bold text-xs text-slate-800 uppercase tracking-wide block">
-                    Weekly OPD Schedule
-                  </span>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                    {viewingDoctor.schedules.map((sc) => (
-                      <div key={sc.day} className="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between text-[11px]">
-                        <span className="font-bold text-slate-800">{sc.day}</span>
-                        {sc.enabled ? (
-                          <span className="font-mono text-slate-600">
-                            {sc.morningStart}-{sc.morningEnd} &amp; {sc.eveningStart}-{sc.eveningEnd}
-                          </span>
-                        ) : (
-                          <span className="text-slate-400 italic">Closed</span>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Contact */}
+              {/* Contact & Edit */}
               <div className="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-slate-600">
                 <div className="flex items-center gap-3">
                   {viewingDoctor.mobile && (
@@ -789,7 +1117,32 @@ export default function DoctorsPage() {
         </div>
       )}
 
-      {/* ── Import Summary Modal ── */}
+      {/* ── Interactive CSV & JSON Import Preview Modal ── */}
+      <DoctorImportPreviewModal
+        isOpen={previewModalOpen}
+        previewData={previewData}
+        onClose={() => setPreviewModalOpen(false)}
+        onCommitSuccess={handleCommitSuccess}
+      />
+
+      {/* ── Multi-Format Export Configuration Modal (CSV, JSON, PDF) ── */}
+      <DoctorExportModal
+        isOpen={exportModalOpen}
+        onClose={() => setExportModalOpen(false)}
+        totalDoctorsCount={doctors.length}
+        selectedDoctors={selectedDoctorIds}
+        currentDepartment={selectedDept}
+        currentSpecialization={selectedStatus}
+        currentStatus={selectedStatus}
+      />
+
+      {/* ── Import/Export Audit History Modal ── */}
+      <DoctorHistoryModal
+        isOpen={historyModalOpen}
+        onClose={() => setHistoryModalOpen(false)}
+      />
+
+      {/* ── Commit Result Summary Modal ── */}
       {isImportSummaryOpen && importSummary && (
         <div
           className="fixed inset-0 z-[1000] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-fade-in"
@@ -799,18 +1152,17 @@ export default function DoctorsPage() {
             className="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl flex flex-col max-h-[85vh] overflow-hidden border border-slate-200"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Modal Header */}
             <div className="bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 px-6 py-4 flex items-center justify-between text-white">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-2xl bg-white/20 flex items-center justify-center font-bold">
-                  <FileJson className="w-5 h-5 text-white" />
+                  <CheckCircle2 className="w-5 h-5 text-white" />
                 </div>
                 <div>
                   <h3 className="font-black text-base leading-tight">
-                    Doctor JSON Import Summary
+                    Import Execution Summary
                   </h3>
                   <p className="text-[11px] text-emerald-100 font-medium">
-                    Import executed at {new Date(importSummary.import_timestamp).toLocaleString('en-IN')}
+                    Batch operation completed successfully
                   </p>
                 </div>
               </div>
@@ -823,44 +1175,40 @@ export default function DoctorsPage() {
               </button>
             </div>
 
-            {/* Modal Body */}
             <div className="p-6 overflow-y-auto space-y-4 text-xs">
-              {/* Stat Cards */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <div className="grid grid-cols-4 gap-2.5">
                 <div className="p-3 bg-slate-50 border border-slate-200 rounded-2xl text-center">
-                  <span className="text-[10px] text-slate-500 font-bold uppercase block">Total Records</span>
-                  <span className="text-xl font-black font-mono text-slate-900">{importSummary.total_records}</span>
+                  <span className="text-[10px] text-slate-500 font-bold uppercase block">Selected</span>
+                  <span className="text-xl font-black font-mono text-slate-900">{importSummary.total_selected}</span>
                 </div>
                 <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-2xl text-center">
-                  <span className="text-[10px] text-emerald-700 font-bold uppercase block">Successfully Imported</span>
+                  <span className="text-[10px] text-emerald-700 font-bold uppercase block">Added</span>
                   <span className="text-xl font-black font-mono text-emerald-700">{importSummary.imported_count}</span>
                 </div>
-                <div className="p-3 bg-amber-50 border border-amber-200 rounded-2xl text-center">
-                  <span className="text-[10px] text-amber-700 font-bold uppercase block">Skipped (Duplicate)</span>
-                  <span className="text-xl font-black font-mono text-amber-700">{importSummary.skipped_count}</span>
+                <div className="p-3 bg-blue-50 border border-blue-200 rounded-2xl text-center">
+                  <span className="text-[10px] text-blue-700 font-bold uppercase block">Updated</span>
+                  <span className="text-xl font-black font-mono text-blue-700">{importSummary.updated_count || 0}</span>
                 </div>
-                <div className="p-3 bg-rose-50 border border-rose-200 rounded-2xl text-center">
-                  <span className="text-[10px] text-rose-700 font-bold uppercase block">Failed Records</span>
-                  <span className="text-xl font-black font-mono text-rose-700">{importSummary.failed_count}</span>
+                <div className="p-3 bg-amber-50 border border-amber-200 rounded-2xl text-center">
+                  <span className="text-[10px] text-amber-700 font-bold uppercase block">Skipped</span>
+                  <span className="text-xl font-black font-mono text-amber-700">{importSummary.skipped_count}</span>
                 </div>
               </div>
 
-              {/* Imported List */}
+              {/* Imported or Updated Doctors List */}
               {importSummary.imported_doctors && importSummary.imported_doctors.length > 0 && (
-                <div className="space-y-2">
-                  <span className="font-extrabold text-slate-900 text-xs flex items-center gap-1.5 text-emerald-800">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                    Successfully Added ({importSummary.imported_doctors.length} Doctors)
-                  </span>
-                  <div className="max-h-44 overflow-y-auto space-y-1.5 p-2 bg-slate-50 rounded-2xl border border-slate-200">
+                <div className="space-y-1.5">
+                  <span className="font-bold text-xs text-slate-900 block">Committed Doctors:</span>
+                  <div className="max-h-40 overflow-y-auto space-y-1 p-2 bg-slate-50 rounded-xl border border-slate-200">
                     {importSummary.imported_doctors.map((d, i) => (
-                      <div key={i} className="px-3 py-1.5 bg-white rounded-xl border border-slate-100 flex items-center justify-between text-[11px]">
+                      <div key={i} className="px-3 py-1.5 bg-white rounded-lg border border-slate-100 flex items-center justify-between text-[11px]">
                         <div>
-                          <span className="font-extrabold text-slate-900">{d.name}</span>
+                          <span className="font-bold text-slate-900">{d.name}</span>
                           <span className="font-mono text-slate-400 text-[10px] ml-1.5">[{d.doctor_id}]</span>
-                          <span className="text-slate-500 text-[10px] ml-2">• {d.specialization}</span>
                         </div>
-                        <span className="font-mono font-bold text-emerald-700">₹{d.fee}</span>
+                        <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${d.action === 'UPDATED' ? 'bg-blue-50 text-blue-700' : 'bg-emerald-50 text-emerald-700'}`}>
+                          {d.action}
+                        </span>
                       </div>
                     ))}
                   </div>
@@ -869,14 +1217,11 @@ export default function DoctorsPage() {
 
               {/* Skipped List */}
               {importSummary.skipped_doctors && importSummary.skipped_doctors.length > 0 && (
-                <div className="space-y-2">
-                  <span className="font-extrabold text-slate-900 text-xs flex items-center gap-1.5 text-amber-800">
-                    <AlertTriangle className="w-4 h-4 text-amber-600" />
-                    Skipped Records — Duplicate Protection ({importSummary.skipped_doctors.length} Records)
-                  </span>
-                  <div className="max-h-40 overflow-y-auto space-y-1.5 p-2 bg-amber-50/50 rounded-2xl border border-amber-200">
+                <div className="space-y-1.5">
+                  <span className="font-bold text-xs text-slate-900 block">Skipped Duplicates:</span>
+                  <div className="max-h-36 overflow-y-auto space-y-1 p-2 bg-amber-50/50 rounded-xl border border-amber-200">
                     {importSummary.skipped_doctors.map((s, i) => (
-                      <div key={i} className="px-3 py-1.5 bg-white rounded-xl border border-amber-100 flex items-center justify-between text-[11px]">
+                      <div key={i} className="px-3 py-1.5 bg-white rounded-lg border border-amber-100 flex items-center justify-between text-[11px]">
                         <span className="font-bold text-slate-800">[{s.doctor_id}] {s.name}</span>
                         <span className="text-[10px] text-amber-700 font-semibold">{s.reason}</span>
                       </div>
@@ -885,31 +1230,13 @@ export default function DoctorsPage() {
                 </div>
               )}
 
-              {/* Error Breakdown */}
-              {importSummary.errors && importSummary.errors.length > 0 && (
-                <div className="space-y-2">
-                  <span className="font-extrabold text-slate-900 text-xs flex items-center gap-1.5 text-rose-800">
-                    <AlertCircle className="w-4 h-4 text-rose-600" />
-                    Validation &amp; Parsing Errors ({importSummary.errors.length})
-                  </span>
-                  <div className="max-h-36 overflow-y-auto space-y-1 p-2 bg-rose-50/50 rounded-2xl border border-rose-200">
-                    {importSummary.errors.map((err, i) => (
-                      <div key={i} className="text-[11px] text-rose-700 font-medium px-2 py-1">
-                        • {err}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
-                <span>Database: medical_shop_store.json (Normalized tables)</span>
+              <div className="pt-2 border-t border-slate-100 flex items-center justify-end">
                 <button
                   type="button"
                   onClick={() => setIsImportSummaryOpen(false)}
                   className="px-5 py-2 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl transition text-xs active:scale-95"
                 >
-                  Close &amp; View Doctor Directory
+                  Close &amp; Return to Directory
                 </button>
               </div>
             </div>
