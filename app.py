@@ -9,6 +9,7 @@ import threading
 import time
 import webbrowser
 import uvicorn
+#demo
 
 # Ensure project root is in sys.path
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
